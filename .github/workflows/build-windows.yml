@@ -63,7 +63,8 @@ jobs:
 
       # Drupal and some site templates need intl.
       - name: Check PHP
-        run: ./build/buildroot/bin/php.exe -r "var_dump((new NumberFormatter('de_DE', NumberFormatter::ORDINAL))->format(2)); exit(extension_loaded('intl') ? 0 : 1);"
+        run: |
+          ./build/buildroot/bin/php.exe -r "var_dump((new NumberFormatter('de_DE', NumberFormatter::ORDINAL))->format(2)); exit(extension_loaded('intl') ? 0 : 1);"
 
       - name: Upload PHP
         uses: actions/upload-artifact@v4

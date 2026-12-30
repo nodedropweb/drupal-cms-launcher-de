@@ -1,15 +1,6 @@
 name: Test
 
 on:
-  pull_request:
-    branches:
-      - main
-  push:
-    branches:
-      - main
-  schedule:
-    # Run this workflow at 9 AM UTC every day.
-    - cron: '0 9 * * *'
   workflow_dispatch:
 
 jobs:

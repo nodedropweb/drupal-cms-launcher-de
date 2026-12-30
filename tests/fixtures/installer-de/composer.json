@@ -1,0 +1,6 @@
+{
+    "name": "drupal/drupal_cms_installer_de",
+    "description": "A stand-in for the German installer, for testing.",
+    "version": "1.0.0",
+    "type": "drupal-profile"
+}

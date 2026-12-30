@@ -6,46 +6,219 @@
     import FolderIcon from '@phosphor-icons/core/regular/folder-open.svg?component';
     import CacheClearIcon from '@phosphor-icons/core/regular/arrows-clockwise.svg?component';
     import LoginIcon from '@phosphor-icons/core/regular/sign-in.svg?component';
+    import MoreIcon from '@phosphor-icons/core/regular/dots-three.svg?component';
+    import LogIcon from '@phosphor-icons/core/regular/file-text.svg?component';
+    import HelpIcon from '@phosphor-icons/core/regular/question.svg?component';
+    import RocketIcon from '@phosphor-icons/core/fill/rocket-launch-fill.svg?component';
+    // The Druplicon, GPL v2 or later (see build/icon-LICENSE.txt).
+    import druplicon from '../../icon.svg?url';
     import i18next from "i18next";
     import { createI18nStore } from "svelte-i18next";
 
     i18next.init({
         resources: {
+            de: {
+                translation: {
+                    appName: 'Drupal CMS ausprobieren',
+                    trademark: 'Drupal ist eine eingetragene Marke von Dries Buytaert.',
+                    title: {
+                        starting: 'Einen Moment …',
+                        choose: 'Womit willst du starten?',
+                        installing: 'Installation läuft …',
+                        server: 'Webserver startet …',
+                        setup: 'Jetzt deine Website einrichten',
+                        ready: 'Deine Website ist bereit',
+                        installed: 'Installation abgeschlossen',
+                        deleting: 'Website wird gelöscht …',
+                        deleted: 'Website gelöscht',
+                        error: 'Das hat nicht geklappt',
+                    },
+                    status: {
+                        installing: 'Das kann ein paar Minuten dauern. Lass das Fenster offen.',
+                        setup: 'Der Webserver läuft unter<br /><code>{{url}}</code>',
+                        ready: 'Sie läuft unter<br /><code>{{url}}</code>',
+                        deleted: 'Du kannst jederzeit neu beginnen.',
+                    },
+                    hint: {
+                        setup: 'Im Browser wählst du eine Vorlage. Große Vorlagen können unter Windows bis zu einer Stunde brauchen.',
+                        denied: 'Meldet der Browser „Access denied“? Dann gehört die angefangene Einrichtung zu einer anderen Browser-Sitzung.',
+                        keepOpen: 'Lass dieses Fenster offen, solange du die Website nutzt. Minimieren geht.',
+                    },
+                    error: {
+                        install: 'Die Einrichtung wurde abgebrochen. Versuche es noch einmal.',
+                        server: 'Der Webserver ist nicht gestartet. Versuche es noch einmal. Hilft das nicht, starte den Computer neu.',
+                        network: 'Es gibt keine Verbindung zum Internet. Prüfe sie und versuche es noch einmal.',
+                        download: 'Die Vorlage ließ sich nicht herunterladen. Versuche es später noch einmal oder wähle eine andere.',
+                        disk: 'Auf dem Laufwerk ist nicht genug Platz. Gib Speicher frei und versuche es noch einmal.',
+                        access: 'Eine Datei ist gesperrt oder geschützt. Schließe Programme, die den Website-Ordner nutzen, und versuche es noch einmal.',
+                        delete: 'Die Website ließ sich nicht löschen. Schließe den Website-Ordner und Programme, die darin Dateien geöffnet haben.',
+                        details: 'Technische Details',
+                    },
+                    choose: {
+                        intro: 'Jede Vorlage ist fertig eingerichtet und in wenigen Minuten da.',
+                        empty: 'Leere Website',
+                        download: '{{size}} MB zum Herunterladen',
+                        own: 'Selbst einrichten',
+                        ownText: 'Mit dem Drupal-Installer im Browser. Das dauert länger.',
+                    },
+                    progress: {
+                        label: 'Fortschritt der Installation',
+                        init: 'Wird vorbereitet …',
+                        extracting: 'Dateien werden entpackt ({{percent}} %)',
+                        downloading: 'Vorlage wird heruntergeladen ({{percent}} %)',
+                        resolving: 'Pakete werden ermittelt …',
+                        packages: 'Pakete werden installiert ({{done}} von {{total}})',
+                    },
+                    button: {
+                        setup: 'Website einrichten',
+                        visit: 'Website öffnen',
+                        opening: 'Wird geöffnet …',
+                        retry: 'Erneut versuchen',
+                        reinstall: 'Neu installieren',
+                        login: 'Anmelden',
+                        loggingIn: 'Meldet an …',
+                        more: 'Mehr',
+                        open: 'Website-Ordner',
+                        clearCache: 'Cache leeren',
+                        delete: 'Website löschen',
+                        reset: 'Neu einrichten',
+                        log: 'Protokoll zeigen',
+                    },
+                    tooltip: {
+                        login: 'Meldet dich als Administrator an',
+                        clearCache: 'Hilft, wenn Änderungen nicht erscheinen',
+                    },
+                    message: {
+                        cacheCleared: 'Der Cache ist geleert.',
+                        failed: {
+                            visit: 'Die Website ließ sich nicht öffnen. Versuche es noch einmal.',
+                            login: 'Die Anmeldung hat nicht geklappt. Versuche es noch einmal.',
+                            open: 'Der Ordner ließ sich nicht öffnen.',
+                            'clear-cache': 'Der Cache ließ sich nicht leeren. Versuche es noch einmal.',
+                            log: 'Das Protokoll ließ sich nicht öffnen.',
+                        },
+                    },
+                    help: {
+                        title: 'Hilfe',
+                        close: 'Schließen',
+                        setupQ: 'Was passiert beim Einrichten?',
+                        setupA: 'Im Browser führt dich der Drupal-Installer durch ein paar Fragen, und du wählst eine Vorlage. Lass dabei dieses Fenster und den Browser offen.',
+                        closeQ: 'Darf ich das Fenster schließen?',
+                        closeA: 'Minimieren ja. Schließt du es, ist deine Website erst wieder erreichbar, wenn du das Programm neu startest. Deine Inhalte bleiben erhalten.',
+                        loginQ: 'Wie melde ich mich an?',
+                        loginA: 'Klicke nach dem Einrichten auf „Anmelden“. Du brauchst dafür kein Passwort.',
+                        folderQ: 'Wo liegt meine Website?',
+                        folderA: 'In diesem Ordner:',
+                        errorQ: 'Etwas klappt nicht. Was nun?',
+                        errorA: 'Klicke auf „Erneut versuchen“. Bleibt der Fehler, steht die genaue Meldung im Protokoll.',
+                    },
+                    notice: {
+                        windows: 'Windows ist gut zum Ausprobieren.',
+                        linux: 'Für den Live-Betrieb nimm bitte Linux.',
+                    },
+                },
+            },
             en: {
                 translation: {
-                    // Title text for various situations.
+                    appName: 'Try Drupal CMS',
+                    trademark: 'Drupal is a registered trademark of Dries Buytaert.',
+                    // Headings for the various situations.
                     title: {
-                        error: 'Uh-oh',
-                        starting: 'Starting web server...',
-                        deleting: 'Deleting site...',
-                        deleted: 'Reinstall Drupal CMS',
+                        starting: 'One moment...',
+                        choose: 'What do you want to start with?',
                         installing: 'Installing...',
+                        server: 'Starting web server...',
+                        setup: 'Now set up your website',
+                        ready: 'Your website is ready',
                         installed: 'Installation complete!',
+                        deleting: 'Deleting site...',
+                        deleted: 'Website deleted',
+                        error: 'That did not work',
                     },
-                    // Status messages, shown below the title.
+                    // Status messages, shown below the heading.
                     status: {
-                        error: 'An error occurred while starting Drupal CMS. It has been automatically reported to the developers.',
-                        installing: 'This might take a minute.',
-                        running: 'Your site is running at<br /><code>{{url}}</code>',
+                        installing: 'This might take a few minutes. Keep this window open.',
+                        setup: 'The web server is running at<br /><code>{{url}}</code>',
+                        ready: 'It is running at<br /><code>{{url}}</code>',
+                        deleted: 'You can start over at any time.',
+                    },
+                    hint: {
+                        setup: 'In the browser you choose a template. Large templates can take up to an hour on Windows.',
+                        denied: 'Does the browser say "Access denied"? Then the unfinished setup belongs to another browser session.',
+                        keepOpen: 'Keep this window open while you use the website. Minimizing is fine.',
+                    },
+                    error: {
+                        install: 'The installation was aborted. Please try again.',
+                        server: 'The web server did not start. Please try again. If that does not help, restart the computer.',
+                        network: 'There is no internet connection. Check it and try again.',
+                        download: 'The template could not be downloaded. Try again later or choose another one.',
+                        disk: 'There is not enough disk space. Free some and try again.',
+                        access: 'A file is locked or protected. Close programs that use the website folder and try again.',
+                        delete: 'The website could not be deleted. Close the website folder and programs that have files open in it.',
+                        details: 'Technical details',
                     },
                     // Progress messages, shown during initial set-up.
+                    choose: {
+                        intro: 'Each template is set up already and ready within minutes.',
+                        empty: 'Empty website',
+                        download: '{{size}} MB to download',
+                        own: 'Set it up yourself',
+                        ownText: 'With the Drupal installer in the browser. This takes longer.',
+                    },
                     progress: {
+                        label: 'Installation progress',
                         init: 'Initializing...',
                         extracting: 'Extracting archive ({{percent}}% done)',
+                        downloading: 'Downloading the template ({{percent}}% done)',
+                        resolving: 'Resolving packages...',
+                        packages: 'Installing packages ({{done}} of {{total}})',
                     },
-                    // Text (or titles) of buttons.
                     button: {
-                        clearCache: 'Clear cache',
-                        open: 'Open Drupal directory',
-                        delete: 'Delete site',
-                        login: 'Log in to site',
-                        start: 'Start site',
+                        setup: 'Set up website',
                         visit: 'Visit site',
+                        opening: 'Opening...',
+                        retry: 'Try again',
+                        reinstall: 'Reinstall',
+                        login: 'Log in',
+                        loggingIn: 'Logging in...',
+                        more: 'More',
+                        open: 'Website folder',
+                        clearCache: 'Clear cache',
+                        delete: 'Delete site',
+                        reset: 'Start over',
+                        log: 'Show log',
                     },
-                    // Text used in dialog boxes (alerts, confirmations, etc).
-                    dialog: {
-                        cacheClearError: 'An error occurred while clearing the cache. It has been reported to the developers.',
-                        confirmDelete: "Your site and content will be permanently deleted. You can't undo this. Are you sure?",
+                    tooltip: {
+                        login: 'Logs you in as the administrator',
+                        clearCache: 'Helps if changes do not show up',
+                    },
+                    message: {
+                        cacheCleared: 'The cache has been cleared.',
+                        failed: {
+                            visit: 'The website could not be opened. Please try again.',
+                            login: 'Logging in did not work. Please try again.',
+                            open: 'The folder could not be opened.',
+                            'clear-cache': 'The cache could not be cleared. Please try again.',
+                            log: 'The log could not be opened.',
+                        },
+                    },
+                    help: {
+                        title: 'Help',
+                        close: 'Close',
+                        setupQ: 'What happens during setup?',
+                        setupA: 'In the browser, the Drupal installer asks a few questions and you choose a template. Keep this window and the browser open.',
+                        closeQ: 'May I close this window?',
+                        closeA: 'You can minimize it. If you close it, your website is only reachable again once you restart the program. Your content is kept.',
+                        loginQ: 'How do I log in?',
+                        loginA: 'After setup, click “Log in”. You do not need a password.',
+                        folderQ: 'Where is my website?',
+                        folderA: 'In this folder:',
+                        errorQ: 'Something does not work. What now?',
+                        errorA: 'Click “Try again”. If the error stays, the log has the exact message.',
+                    },
+                    notice: {
+                        windows: 'Windows is fine for trying things out.',
+                        linux: 'Please use Linux for a live site.',
                     },
                 },
             },
@@ -55,41 +228,75 @@
     });
     const i18n = createI18nStore(i18next);
 
+    // The window title and the document language follow the language too.
+    $: document.title = $i18n.t('appName');
+    $: document.documentElement.lang = $i18n.resolvedLanguage ?? 'en';
+
+    type Template = { key: string; name: string; description: string; image: string | null; download: number };
+    type Phase = 'starting' | 'choose' | 'installing' | 'server' | 'running' | 'done' | 'deleting' | 'deleted' | 'error';
+    type Command = 'visit' | 'login' | 'open' | 'clear-cache' | 'log';
+
+    let phase: Phase = 'starting';
     let url: string | null = null;
-    let title: string = '';
-    let status: string = '';
+    // Whether the Drupal installer has finished.
+    let installed: boolean = false;
+    // Whether the installer has been used, but has not finished.
+    let halfInstalled: boolean = false;
+    let root: string = '';
+    let siteExists: boolean = false;
     let detail: string = '';
     let progress: [number, number] | null = null;
+    let errorKind: string = '';
+    let errorText: string = '';
+    // The command which is running right now.
+    let busy: Command | '' = '';
+    // A short confirmation or complaint about the last command.
+    let message: string = '';
+    let messageFailed: boolean = false;
+    let messageTimer: number | undefined;
+    let showMore: boolean = false;
+    let templates: Template[] = [];
 
-    // Whether we're waiting for the main process to do a long operation.
-    let isWorking: boolean = false;
-    // Whether the user deleted the site (i.e., we should show the reinstall button).
-    let wasDeleted: boolean = false;
-    // There was an error.
-    let isError: boolean = false;
+    $: heading = phase === 'running' ? (installed ? 'ready' : 'setup')
+        : phase === 'done' ? 'installed'
+        : phase;
+    $: isWorking = ['starting', 'installing', 'server', 'deleting'].includes(phase);
 
     // Event handler when we receive progress information from the main process.
     function onProgress (event: any): void
     {
+        // Messages can arrive after the operation has already ended.
+        if (!['starting', 'installing', 'server'].includes(phase)) {
+            return;
+        }
         const data = event.data;
 
         // Drupal is installed and we're going to start the web server.
         if (data.server) {
-            title = $i18n.t('title.starting');
-            status = detail = '';
+            phase = 'server';
+            detail = '';
             progress = null;
         }
         else {
+            phase = 'installing';
             const { done, total } = data;
             progress = [done, total];
 
-            // If the detail is the name of an archive, show a percentage of how much we've extracted.
-            // Otherwise, the detail is a line of CLI output to display as-is.
-            if (data.detail?.endsWith('.tar.gz')) {
+            // Composer's own output is English, so only its progress is shown. If the
+            // detail is the name of an archive, show how much of it we've extracted.
+            if (data.download) {
+                detail = $i18n.t('progress.downloading', { percent: Math.round((done / total) * 100) });
+            }
+            else if (data.composer) {
+                detail = total
+                    ? $i18n.t('progress.packages', { done, total })
+                    : $i18n.t('progress.resolving');
+            }
+            else if (data.detail?.endsWith('.tar.gz')) {
                 detail = $i18n.t('progress.extracting', { percent: Math.round((done / total) * 100) });
             }
             else {
-                detail = data.detail || $i18n.t('progress.init');
+                detail = $i18n.t('progress.init');
             }
         }
     }
@@ -99,351 +306,845 @@
         }
     });
 
-    function handleError (e: Error): void
+    function reset (next: Phase): void
     {
+        phase = next;
         url = null;
-        title = $i18n.t('title.error');
-        status = $i18n.t('status.error');
-        detail = e.message;
+        detail = message = errorText = '';
         progress = null;
-        isWorking = false;
-        wasDeleted = false;
-        isError = true;
+        showMore = false;
     }
 
-    async function startDrupal (): Promise<void>
+    // Guess what went wrong, to suggest what to do about it.
+    function classify (text: string): string
     {
-        url = null;
-        title = $i18n.t('title.installing');
-        status = $i18n.t('status.installing');
-        detail = '';
-        progress = null;
-        isWorking = true;
-        wasDeleted = false;
-        isError = false;
+        if (/ENOSPC|No space left/i.test(text)) {
+            return 'disk';
+        }
+        if (/Failed to download .*(HTTP [0-9]|not the expected|only https)/.test(text)) {
+            return 'download';
+        }
+        if (/net::ERR_|curl error|Could not resolve|ENOTFOUND|ETIMEDOUT|Failed to download/i.test(text)) {
+            return 'network';
+        }
+        if (/EPERM|EACCES|EBUSY|Permission denied|Access is denied/i.test(text)) {
+            return 'access';
+        }
+        return 'install';
+    }
+
+    async function handleError (e: any, kind?: string): Promise<void>
+    {
+        const text = String(e?.message ?? e).replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
+        try {
+            ({ exists: siteExists, root } = await drupal('state'));
+        }
+        catch {
+            siteExists = false;
+        }
+        reset('error');
+        errorText = text.trim();
+        errorKind = kind ?? classify(text);
+    }
+
+    // Without a template, a new website is offered as a choice first. An empty
+    // string stands for setting it up with the installer in the browser.
+    async function startDrupal (template?: string): Promise<void>
+    {
+        reset('starting');
+        drupal('state').then((state: any) => root = state.root);
 
         try {
-            url = await drupal('start');
-            if (url) {
-                title = '';
-                status = $i18n.t('status.running', { url });
+            if (template === undefined) {
+                templates = await drupal('choices');
+                if (templates.length) {
+                    reset('choose');
+                    return;
+                }
+            }
+            const address: string | null = await drupal('start', template);
+            if (address) {
+                ({ installed, halfInstalled, root } = await drupal('state'));
+                reset('running');
+                url = address;
             }
             else {
-                title = $i18n.t('title.installed');
-                status = '';
+                reset('done');
             }
-            detail = '';
-            isWorking = false;
         }
         catch (e: any) {
-            handleError(e);
+            await handleError(e, (phase as Phase) === 'server' ? 'server' : undefined);
+        }
+    }
+
+    // Deletes the website. Returns whether it is gone.
+    async function destroySite (): Promise<boolean>
+    {
+        if (!await drupal('confirm-delete')) {
+            return false;
+        }
+        reset('deleting');
+        try {
+            await drupal('destroy');
+            return true;
+        }
+        catch (e: any) {
+            await handleError(e, 'delete');
+            return false;
         }
     }
 
     async function deleteSite (): Promise<void>
     {
-        if (confirm($i18n.t('dialog.confirmDelete'))) {
-            url = null;
-            title = $i18n.t('title.deleting');
-            status = detail = '';
-            progress = null;
-            isWorking = true;
-            wasDeleted = false;
-            isError = false;
-
-            try {
-                await drupal('destroy');
-
-                title = $i18n.t('title.deleted');
-                wasDeleted = true;
-                isWorking = false;
-            }
-            catch (e: any) {
-                handleError(e);
-            }
+        if (await destroySite()) {
+            reset('deleted');
         }
     }
 
-    async function clearCache (event: any): Promise<void>
+    async function startOver (): Promise<void>
     {
-        const button = event.currentTarget;
+        if (await destroySite()) {
+            await startDrupal();
+        }
+    }
 
-        button.disabled = true;
+    async function run (command: Command): Promise<void>
+    {
+        // The buttons stay focusable while busy, so ignore further clicks here.
+        if (busy) {
+            return;
+        }
+        busy = command;
+        message = '';
+        clearTimeout(messageTimer);
+
         try {
-            await drupal('clear-cache');
+            await drupal(command);
+            if (command === 'clear-cache') {
+                message = $i18n.t('message.cacheCleared');
+                messageFailed = false;
+                messageTimer = window.setTimeout(() => message = '', 6000);
+            }
         }
         catch {
-            alert($i18n.t('dialog.cacheClearError'));
+            message = $i18n.t(`message.failed.${command}`);
+            messageFailed = true;
         }
         finally {
-            button.disabled = false;
+            busy = '';
         }
     }
 
-    async function login (event: any): Promise<void>
+    // While the installer runs in the browser, check whether it has finished.
+    async function refreshState (): Promise<void>
     {
-        const button = event.currentTarget;
-
-        button.disabled = true;
-        try {
-            await drupal('login');
-        }
-        finally {
-            button.disabled = false;
+        if (phase === 'running' && !installed) {
+            ({ installed, halfInstalled } = await drupal('state'));
         }
     }
 
-    onMount(startDrupal);
+    onMount(() => {
+        startDrupal();
+        const timer = setInterval(refreshState, 15000);
+        window.addEventListener('focus', refreshState);
+        return () => {
+            clearInterval(timer);
+            window.removeEventListener('focus', refreshState);
+        };
+    });
 
 </script>
 
-<div class="cms-installer">
+<div class="cms-installer" class:has-error={phase === 'error'} class:choosing={phase === 'choose'}>
+  <button class="help-button" type="button" popovertarget="help">
+    <HelpIcon width="20" height="20" aria-hidden="true" />
+    {$i18n.t('help.title')}
+  </button>
+  <div id="help" popover>
+    <h2>{$i18n.t('help.title')}</h2>
+    <dl>
+      {#each ['setup', 'close', 'login', 'folder', 'error'] as topic}
+        <dt>{$i18n.t(`help.${topic}Q`)}</dt>
+        <dd>
+          {$i18n.t(`help.${topic}A`)}
+          {#if topic === 'folder'}<code>{root}</code>{/if}
+        </dd>
+      {/each}
+    </dl>
+    <button class="plain" type="button" popovertarget="help" popovertargetaction="hide">{$i18n.t('help.close')}</button>
+  </div>
+
   <header>
-    <h1>
-      <svg width="254" height="71" viewBox="0 0 823 201" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <title>Drupal CMS</title>
-        <path d="M141.24 74.2003C141.129 73.9777 141.017 73.8664 140.795 73.6438C129.888 61.4012 114.418 44.0389 103.288 31.685C99.8377 28.0122 96.3875 24.3394 93.1599 20.5553C92.3808 19.665 91.7131 18.7746 90.934 17.8842C90.2662 17.2164 89.9323 16.7712 89.9323 16.7712H90.0436C86.2595 12.3194 83.2545 7.31103 81.1399 1.9688L80.5834 0.744534C80.5834 0.633238 80.4721 0.633238 80.3608 0.521941C80.2495 0.521941 80.0269 0.410645 79.9156 0.410645H79.8043C79.5817 0.410645 79.4704 0.521941 79.3591 0.521941C79.2478 0.633238 79.2478 0.633238 79.1365 0.744534L78.58 1.9688C76.3541 7.31103 73.3491 12.3194 69.6763 16.7712H69.7876C69.7876 16.7712 69.4537 17.2164 68.7859 17.8842C68.0069 18.7746 67.3391 19.665 66.56 20.5553C63.2211 24.3394 59.8822 28.0122 56.432 31.685C45.3024 44.0389 29.7208 61.4012 18.8138 73.6438C18.7025 73.8664 18.5912 73.9777 18.3686 74.2003C-22.8112 129.07 21.9301 173.811 21.9301 173.811H21.8188C35.0631 189.17 53.8722 198.63 74.0169 200.077C75.7976 200.299 77.6897 200.411 79.693 200.411H79.8043C81.6964 200.411 83.5884 200.299 85.4804 200.077C105.736 198.63 124.434 189.17 137.679 173.811H137.567C137.679 173.811 182.42 129.07 141.24 74.2003ZM45.3024 112.82L44.3007 114.378L44.1894 114.49C36.6212 123.616 32.1694 133.41 30.7225 143.093C30.4999 144.317 29.3869 145.096 28.274 144.874C27.4949 144.762 26.9384 144.206 26.6045 143.538C24.6012 138.864 23.2656 133.967 22.5979 128.958C20.1493 111.262 25.4916 95.7918 36.8438 82.5475C41.407 77.3166 45.9701 72.0857 50.5333 66.8547C51.3124 65.9643 52.6479 65.8531 53.5383 66.6321C53.6496 66.7434 53.6496 66.7434 53.7609 66.8547C57.4337 71.084 62.2194 76.5375 67.5617 82.7701C68.2295 83.5492 68.2295 84.7735 67.5617 85.6638C60.2161 94.4563 52.4253 103.805 45.4137 112.709L45.3024 112.82ZM108.63 158.674C104.401 169.804 96.0536 176.482 84.2562 178.374C67.4504 180.934 51.7576 169.47 49.1977 152.664C49.1977 152.442 49.1977 152.331 49.0864 152.108C47.7509 142.648 50.6446 134.3 56.7659 127.177C63.8889 118.83 79.5817 99.4646 79.8043 99.1307C80.1382 99.4646 96.8327 120.277 103.065 127.623C110.967 136.86 112.859 147.433 108.63 158.674ZM133.449 141.201C133.338 141.535 133.115 141.98 133.004 142.314C132.559 143.427 131.335 143.983 130.222 143.538C129.554 143.204 128.997 142.648 128.886 141.869C127.328 132.52 122.876 123.171 115.642 114.378L115.531 114.267L114.863 113.265L114.418 112.709C108.63 105.363 78.0236 69.5258 64.668 53.833C64.0002 53.0539 64.0002 51.8297 64.668 50.9393C69.1198 46.0423 73.5717 41.1452 77.9123 36.1369C78.6913 35.2465 80.0269 35.2465 80.9173 36.0256L81.0286 36.1369C83.0319 38.2515 84.924 40.3661 86.816 42.5921C98.9473 56.1702 111.19 69.5258 122.987 83.2153C137.901 100.466 141.351 120.277 133.449 141.201Z" fill="#009CDE"/>
-        <path d="M540.907 63.7367H554.819V66.5191H549.254V80.3199H546.471V66.6304H540.907V63.7367Z" fill="#009CDE"/>
-        <path d="M572.181 80.3199L570.957 68.2998L570.178 72.3065L567.284 80.3199H563.722L560.829 72.3065L560.05 68.2998L558.825 80.3199H555.932L557.601 63.7367H560.717L565.503 76.981L570.289 63.7367H573.405L575.075 80.3199H572.181Z" fill="#009CDE"/>
-        <path d="M217.144 68.192H185.981V149.661H217.144C239.626 149.661 257.879 131.408 257.879 108.927C257.879 86.4447 239.626 68.192 217.144 68.192ZM236.399 128.181C231.279 133.301 224.379 136.194 217.144 136.083H199.559V81.6589H217.144C232.281 81.7702 244.412 94.1241 244.301 109.149C244.301 116.272 241.407 123.173 236.399 128.181ZM521.541 149.661H535.119V63.4063H521.541V149.661ZM280.806 94.2354V89.2271H267.228V149.772H280.806V112.377C280.806 105.81 286.259 102.805 291.379 102.805H299.838V89.1158H291.379C287.372 89.2271 283.477 91.1191 280.806 94.2354ZM353.26 120.501C353.371 125.176 351.924 129.628 349.142 133.412C346.36 136.862 342.13 138.754 337.678 138.643C334.006 138.754 330.444 137.419 327.662 134.97C324.768 132.188 323.321 128.07 323.321 122.727V90.34H309.743V125.844C309.632 132.633 312.414 139.199 317.423 143.874C322.542 148.659 329.331 151.219 336.232 151.108C342.464 151.219 348.586 148.993 353.149 144.653V149.772H366.727V90.34H353.149V120.501H353.26ZM410.244 88.7819C403.344 88.7819 396.666 91.2304 391.435 95.7936V90.2287H377.857V176.706H391.435V144.096C396.666 148.659 403.344 151.108 410.244 151.108C426.938 151.108 440.628 137.196 440.628 120.056C440.628 102.805 427.05 88.7819 410.244 88.7819ZM422.041 132.41C418.925 135.638 414.696 137.53 410.244 137.53C400.672 137.307 393.104 129.516 393.216 119.945C393.216 115.27 394.996 110.819 398.224 107.368C401.34 104.03 405.681 102.249 410.244 102.249C419.482 102.249 427.05 110.151 427.05 119.945C427.05 124.619 425.269 129.071 422.041 132.41ZM496.165 95.7936C490.934 91.2304 484.256 88.6706 477.356 88.7819C460.661 88.7819 446.972 102.694 446.972 119.834C446.972 136.973 460.55 150.997 477.356 150.997C484.256 151.108 491.045 148.548 496.165 143.985V149.661H509.743V90.1174H496.165V95.7936ZM477.356 137.641C468.007 137.641 460.439 129.739 460.439 119.945C460.439 110.262 468.007 102.36 477.356 102.36C486.705 102.36 494.273 110.262 494.273 119.945C494.273 129.628 486.593 137.641 477.356 137.641Z" fill="#009CDE"/>
-        <path d="M656.356 138.293C652.644 142.237 648.275 145.33 643.248 147.573C638.221 149.815 632.808 150.937 627.008 150.937C621.363 150.937 616.027 149.854 611 147.689C606.051 145.523 601.72 142.546 598.008 138.757C594.296 134.89 591.357 130.443 589.192 125.417C587.104 120.313 586.06 114.861 586.06 109.061C586.06 103.261 587.104 97.8086 589.192 92.7046C591.357 87.6006 594.296 83.154 598.008 79.3646C601.72 75.5753 606.051 72.598 611 70.4326C616.027 68.19 621.363 67.0686 627.008 67.0686C632.808 67.0686 638.221 68.19 643.248 70.4326C648.275 72.6753 652.644 75.7686 656.356 79.7126L646.612 89.4566C644.137 86.75 641.199 84.662 637.796 83.1926C634.471 81.646 630.875 80.8726 627.008 80.8726C623.296 80.8726 619.777 81.6073 616.452 83.0766C613.127 84.546 610.227 86.5566 607.752 89.1086C605.355 91.6606 603.421 94.638 601.952 98.0406C600.56 101.443 599.864 105.117 599.864 109.061C599.864 112.927 600.56 116.601 601.952 120.081C603.421 123.483 605.355 126.461 607.752 129.013C610.227 131.565 613.127 133.575 616.452 135.045C619.777 136.514 623.296 137.249 627.008 137.249C630.875 137.249 634.471 136.475 637.796 134.929C641.199 133.382 644.137 131.255 646.612 128.549L656.356 138.293ZM742.51 149.661L736.478 90.5006L732.534 110.105L718.382 149.661H700.75L686.598 110.105L682.77 90.5006L676.738 149.661H662.818L671.054 68.3446H686.366L709.566 133.305L732.766 68.3446H748.078L756.314 149.661H742.51ZM793.98 102.449C797.228 103.454 800.36 104.653 803.376 106.045C806.392 107.359 809.06 109.022 811.38 111.033C813.7 112.966 815.517 115.286 816.832 117.993C818.147 120.622 818.804 123.793 818.804 127.505C818.804 127.659 818.804 127.853 818.804 128.085C818.727 131.797 817.876 135.083 816.252 137.945C814.705 140.806 812.617 143.203 809.988 145.137C807.359 147.07 804.343 148.539 800.94 149.545C797.537 150.55 794.057 151.053 790.5 151.053C786.865 151.053 782.805 150.589 778.32 149.661C773.835 148.733 768.731 147.07 763.008 144.673L768.228 132.029C772.559 133.73 776.58 135.045 780.292 135.973C784.081 136.823 787.523 137.249 790.616 137.249C792.24 137.249 793.903 137.094 795.604 136.785C797.305 136.475 798.852 135.934 800.244 135.161C801.636 134.387 802.757 133.382 803.608 132.145C804.536 130.907 805 129.399 805 127.621C805 125.687 804.497 124.063 803.492 122.749C802.487 121.434 801.211 120.351 799.664 119.501C798.117 118.573 796.455 117.799 794.676 117.181C792.897 116.562 791.312 116.059 789.92 115.673C786.672 114.59 783.54 113.391 780.524 112.077C777.585 110.762 774.956 109.138 772.636 107.205C770.316 105.271 768.46 102.951 767.068 100.245C765.753 97.4606 765.096 94.1353 765.096 90.2686C765.096 86.4793 765.908 83.154 767.532 80.2926C769.156 77.354 771.283 74.918 773.912 72.9846C776.619 71.0513 779.673 69.6206 783.076 68.6926C786.556 67.6873 790.113 67.1846 793.748 67.1846C797.228 67.1846 801.133 67.61 805.464 68.4606C809.872 69.234 814.821 70.7033 820.312 72.8686L815.324 85.6286C811.148 84.082 807.243 82.922 803.608 82.1486C799.973 81.298 796.609 80.8726 793.516 80.8726C791.892 80.8726 790.229 81.0273 788.528 81.3366C786.827 81.646 785.241 82.1873 783.772 82.9606C782.38 83.734 781.22 84.7393 780.292 85.9766C779.364 87.1366 778.9 88.6446 778.9 90.5006C778.9 92.434 779.403 94.058 780.408 95.3726C781.413 96.6873 782.689 97.8086 784.236 98.7366C785.783 99.5873 787.445 100.322 789.224 100.941C791.003 101.482 792.588 101.985 793.98 102.449Z" fill="#009CDE"/>
-      </svg>
-    </h1>
+    <img src={druplicon} alt="" width="54" height="59" />
+    <h1>{$i18n.t('appName')}</h1>
   </header>
 
   <main>
-    <div class="cms-installer__main">
-      <h2>{title}</h2>
-      {#if isWorking}
-        <div id="loader">
-          <svg xmlns="http://www.w3.org/2000/svg" display="block" preserveAspectRatio="xMidYMid" width="48" height="48" style="shape-rendering: auto; display: block;" viewBox="0 0 100 100">
-            <g fill="rgb(0, 156, 222)">
-              <rect width="16" height="16" x="42" y="9" rx="8" ry="8">
-                <animate attributeName="opacity" dur="0.8s" keyTimes="0;1" repeatCount="indefinite" values="1;0" begin="-0.7s"/>
-              </rect>
-              <rect width="16" height="16" x="42" y="9" rx="8" ry="8" transform="rotate(45 50 50)">
-                <animate attributeName="opacity" dur="0.8s" keyTimes="0;1" repeatCount="indefinite" values="1;0" begin="-0.6s"/>
-              </rect>
-              <rect width="16" height="16" x="42" y="9" rx="8" ry="8" transform="rotate(90 50 50)">
-                <animate attributeName="opacity" dur="0.8s" keyTimes="0;1" repeatCount="indefinite" values="1;0" begin="-0.5s"/>
-              </rect>
-              <rect width="16" height="16" x="42" y="9" rx="8" ry="8" transform="rotate(135 50 50)">
-                <animate attributeName="opacity" dur="0.8s" keyTimes="0;1" repeatCount="indefinite" values="1;0" begin="-0.4s"/>
-              </rect>
-              <rect width="16" height="16" x="42" y="9" rx="8" ry="8" transform="rotate(180 50 50)">
-                <animate attributeName="opacity" dur="0.8s" keyTimes="0;1" repeatCount="indefinite" values="1;0" begin="-0.3s"/>
-              </rect>
-              <rect width="16" height="16" x="42" y="9" rx="8" ry="8" transform="rotate(225 50 50)">
-                <animate attributeName="opacity" dur="0.8s" keyTimes="0;1" repeatCount="indefinite" values="1;0" begin="-0.2s"/>
-              </rect>
-              <rect width="16" height="16" x="42" y="9" rx="8" ry="8" transform="rotate(270 50 50)">
-                <animate attributeName="opacity" dur="0.8s" keyTimes="0;1" repeatCount="indefinite" values="1;0" begin="-0.1s"/>
-              </rect>
-              <rect width="16" height="16" x="42" y="9" rx="8" ry="8" transform="rotate(315 50 50)">
-                <animate attributeName="opacity" dur="0.8s" keyTimes="0;1" repeatCount="indefinite" values="1;0" begin="0s"/>
-              </rect>
-            </g>
-          </svg>
-        </div>
+    <div role="status">
+      <h2>{$i18n.t(`title.${heading}`)}</h2>
+      {#if phase === 'choose'}
+        <p id="status">{$i18n.t('choose.intro')}</p>
+      {:else if phase === 'installing'}
+        <p id="status">{$i18n.t('status.installing')}</p>
+      {:else if phase === 'running'}
+        <p id="status">{@html $i18n.t(`status.${heading}`, { url })}</p>
+      {:else if phase === 'deleted'}
+        <p id="status">{$i18n.t('status.deleted')}</p>
       {/if}
-      <p id="status">{@html status}</p>
+    </div>
+    {#if phase === 'error'}
+      <p id="status" role="alert">{$i18n.t(`error.${errorKind}`)}</p>
+    {/if}
+    <!-- The progress bar takes over once there is progress to show. -->
+    {#if isWorking && !progress}
+      <div id="loader" aria-hidden="true"></div>
+    {/if}
 
-      {#if url}
-        <div>
-          <button class="button" type="button" onclick={() => drupal('visit')}>
-            {$i18n.t('button.visit')}&nbsp;
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" fill="none">
-              <path fill="#fff" d="m13.03 6.53-4.5 4.5a.751.751 0 1 1-1.062-1.062l3.22-3.218H1.5a.75.75 0 0 1 0-1.5h9.188L7.469 2.03A.751.751 0 0 1 8.532.967l4.5 4.5a.75.75 0 0 1-.001 1.063Z"/>
-            </svg>
+    {#if phase === 'choose'}
+      <ul class="templates">
+        {#each templates as template (template.key)}
+          <li>
+            <button type="button" aria-labelledby="name-{template.key}" aria-describedby="about-{template.key}" onclick={() => startDrupal(template.key)}>
+              {#if template.image}
+                <img src={template.image} alt="" />
+              {:else}
+                <span class="no-picture">{$i18n.t('choose.empty')}</span>
+              {/if}
+              <strong id="name-{template.key}">{template.name}</strong>
+              <span id="about-{template.key}" class="about">{template.description}</span>
+              {#if template.download}
+                <span class="size">{$i18n.t('choose.download', { size: Math.round(template.download / 1048576) })}</span>
+              {/if}
+            </button>
+          </li>
+        {/each}
+        <li>
+          <button type="button" aria-labelledby="name-own" aria-describedby="about-own" onclick={() => startDrupal('')}>
+            <span class="no-picture"><RocketIcon width="32" height="32" aria-hidden="true" /></span>
+            <strong id="name-own">{$i18n.t('choose.own')}</strong>
+            <span id="about-own" class="about">{$i18n.t('choose.ownText')}</span>
           </button>
-        </div>
+        </li>
+      </ul>
+    {:else if phase === 'running'}
+      <button class="visit" type="button" aria-disabled={busy === 'visit'} onclick={() => run('visit')}>
+        <RocketIcon width="26" height="26" aria-hidden="true" />
+        {busy === 'visit' ? $i18n.t('button.opening') : $i18n.t(installed ? 'button.visit' : 'button.setup')}
+      </button>
+      {#if !installed && halfInstalled}
+        <!-- Drupal lets only the browser session which started the installer continue it. -->
+        <p class="hint">
+          {$i18n.t('hint.denied')}
+          <button class="link" type="button" onclick={startOver}>{$i18n.t('button.reset')}</button>
+        </p>
+      {:else if !installed}
+        <p class="hint">{$i18n.t('hint.setup')}</p>
       {/if}
-      <div id="cli-output" class:error={isError}>{detail}</div>
+      <p class="hint">{$i18n.t('hint.keepOpen')}</p>
+    {:else if phase === 'deleted'}
+      <button class="visit" type="button" onclick={() => startDrupal()}>
+        <ReinstallIcon width="24" height="24" aria-hidden="true" />
+        {$i18n.t('button.reinstall')}
+      </button>
+    {:else if phase === 'error'}
+      <button class="visit" type="button" onclick={() => errorKind === 'delete' ? deleteSite() : startDrupal()}>
+        <ReinstallIcon width="24" height="24" aria-hidden="true" />
+        {$i18n.t('button.retry')}
+      </button>
+    {/if}
 
-      {#if progress}
-        <div>
-          <progress value={progress[0]} max={progress[1]}></progress>
-        </div>
-      {/if}
-      <footer>
-        {#if url}
-          <button title={$i18n.t('button.clearCache')} class="spin-on-await" onclick={clearCache}>
-            <CacheClearIcon width="32" />
+    {#if progress}
+      <div>
+        {#if progress[1]}
+          <progress aria-label={$i18n.t('progress.label')} value={progress[0]} max={progress[1]}></progress>
+        {:else}
+          <progress aria-label={$i18n.t('progress.label')}></progress>
+        {/if}
+      </div>
+    {/if}
+    <div id="cli-output">{detail}</div>
+
+    {#if phase === 'error'}
+      <details>
+        <summary>{$i18n.t('error.details')}</summary>
+        <pre class="error">{errorText}</pre>
+      </details>
+    {/if}
+
+    <nav class="tools">
+      {#if phase === 'running'}
+        {#if installed}
+          <button type="button" title={$i18n.t('tooltip.login')} aria-disabled={busy === 'login'} onclick={() => run('login')}>
+            <span class="circle"><LoginIcon width="26" aria-hidden="true" /></span>
+            {busy === 'login' ? $i18n.t('button.loggingIn') : $i18n.t('button.login')}
           </button>
-          <button title={$i18n.t('button.open')} onclick={() => drupal('open')}>
-            <FolderIcon width="32" />
-          </button>
-          <button title={$i18n.t('button.login')} onclick={login}>
-            <LoginIcon width="32" />
-          </button>
-          <button title={$i18n.t('button.delete')} onclick={deleteSite}>
-            <TrashIcon width="32" />
-          </button>
-        {:else if wasDeleted}
-          <button title={$i18n.t('button.start')} onclick={startDrupal}>
-            <ReinstallIcon width="48" />
+          <button type="button" aria-expanded={showMore} onclick={() => showMore = !showMore}>
+            <span class="circle"><MoreIcon width="26" aria-hidden="true" /></span>
+            {$i18n.t('button.more')}
           </button>
         {/if}
-      </footer>
-    </div>
+        {#if showMore || !installed}
+          <button type="button" onclick={() => run('open')}>
+            <span class="circle"><FolderIcon width="26" aria-hidden="true" /></span>
+            {$i18n.t('button.open')}
+          </button>
+        {/if}
+        {#if showMore && installed}
+          <button type="button" class:spinning={busy === 'clear-cache'} title={$i18n.t('tooltip.clearCache')} aria-disabled={busy === 'clear-cache'} onclick={() => run('clear-cache')}>
+            <span class="circle"><CacheClearIcon width="26" aria-hidden="true" /></span>
+            {$i18n.t('button.clearCache')}
+          </button>
+        {/if}
+        <button class="delete" type="button" onclick={deleteSite}>
+          <span class="circle"><TrashIcon width="26" aria-hidden="true" /></span>
+          {$i18n.t('button.delete')}
+        </button>
+      {:else if phase === 'error'}
+        <button type="button" onclick={() => run('log')}>
+          <span class="circle"><LogIcon width="26" aria-hidden="true" /></span>
+          {$i18n.t('button.log')}
+        </button>
+        {#if siteExists}
+          <button class="delete" type="button" onclick={startOver}>
+            <span class="circle"><TrashIcon width="26" aria-hidden="true" /></span>
+            {$i18n.t('button.reset')}
+          </button>
+        {/if}
+      {/if}
+    </nav>
+    <p id="message" role="status" class:failed={messageFailed}>{message}</p>
   </main>
+
+  <footer>
+    <aside id="notice">
+      <!-- A penguin of our own, not the original Tux drawing. -->
+      <svg width="40" height="49" viewBox="0 0 92 112" aria-hidden="true">
+        <ellipse cx="30" cy="104" rx="18" ry="7" fill="#ffb000"/>
+        <ellipse cx="62" cy="104" rx="18" ry="7" fill="#ffb000"/>
+        <path d="M46 4C25 4 19 21 19 36c0 10-15 24-15 42 0 8 6 8 13-2 2 18 13 28 29 28s27-10 29-28c7 10 13 10 13 2 0-18-15-32-15-42C73 21 67 4 46 4z" fill="#14181f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M46 46c-14 0-21 17-21 31s9 22 21 22 21-8 21-22-7-31-21-31z" fill="#fff"/>
+        <ellipse cx="37" cy="28" rx="7" ry="9" fill="#fff"/>
+        <ellipse cx="55" cy="28" rx="7" ry="9" fill="#fff"/>
+        <circle cx="39" cy="30" r="3.5" fill="#14181f"/>
+        <circle cx="53" cy="30" r="3.5" fill="#14181f"/>
+        <path d="M34 41c4-6 20-6 24 0-4 8-20 8-24 0z" fill="#ffb000"/>
+      </svg>
+      <p><span>{$i18n.t('notice.windows')}</span><strong>{$i18n.t('notice.linux')}</strong></p>
+    </aside>
+    <p id="trademark">{$i18n.t('trademark')}</p>
+  </footer>
 </div>
 
 <style>
   :global {
+    :root {
+      --background: linear-gradient(165deg, #ffffff 0%, #eaf5fd 55%, #cfe6fa 100%);
+      --background-base: #eaf5fd;
+      --panel: #ffffff;
+      --text: #12285f;
+      --surface: rgba(18, 40, 95, .07);
+      --surface-hover: rgba(18, 40, 95, .14);
+      --accent: #0678be;
+      --button-background: linear-gradient(135deg, #0080c4 0%, #0052cc 100%);
+      --button-text: #ffffff;
+      --button-glow: rgba(0, 82, 204, .35);
+      --error: #b00020;
+    }
+
+    /* Follow the dark mode setting of the operating system. */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --background: linear-gradient(165deg, #16418a 0%, #0b2455 45%, #050d24 100%);
+        --background-base: #0b2455;
+        --panel: #0e2a63;
+        --text: #ffffff;
+        --surface: rgba(255, 255, 255, .1);
+        --surface-hover: rgba(255, 255, 255, .2);
+        --accent: #5fd0ff;
+        --button-background: linear-gradient(135deg, #ffffff 0%, #d6f1ff 100%);
+        --button-text: #0b2455;
+        --button-glow: rgba(95, 208, 255, .45);
+        --error: #ffb4ab;
+      }
+    }
+
     html {
-      display: table;
-      width: 100%;
-      height: 100%;
-      margin: 0;
+      min-height: 100%;
+      background: var(--background-base) var(--background) fixed;
     }
 
     body {
-      font-family: "Inter", system-ui;
+      font-family: system-ui, "Segoe UI", sans-serif;
       font-size: 100%;
-      font-weight: normal;
-      font-style: normal;
       line-height: 1.5;
-      background-color: white;
-      padding-block: 0;
-      border-inline-start: 25px solid #CCEDF9;
-      display: table-cell;
-
-      @media (min-width: 48em) {
-        border-inline-start-width: 35px;
-      }
+      margin: 0;
+      color: var(--text);
     }
 
     @keyframes spin {
-      0% {
-        transform: rotate(0deg);
-      }
-      100% {
+      to {
         transform: rotate(360deg);
       }
     }
   }
 
-  .spin-on-await:disabled {
-    animation: spin 600ms linear infinite;
+  .cms-installer {
+    box-sizing: border-box;
+    min-block-size: 100vh;
+    padding: 1rem 1.5rem .5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
-  .cms-installer {
-    padding-block: 30px;
-    padding-inline: 33px;
-    min-block-size: 80%;
+  header img {
+    display: block;
+    margin-inline: auto;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35));
+  }
 
-    @media (min-width: 78em) {
-      padding-block: 60px;
-      padding-inline: 66px;
+  h1 {
+    margin-block: .25rem 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* The list of templates scrolls by itself, heading and notice stay in view. */
+  .choosing {
+    block-size: 100vh;
+
+    header img {
+      display: none;
     }
 
-    @media (min-height: 500px) {
-      display: grid;
-      grid-template-areas: "stack";
+    main {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-block-size: 0;
+    }
 
-      & > * {
-        grid-area: stack;
+    h2 {
+      font-size: 1.375rem;
+    }
+
+    #message,
+    #cli-output,
+    .tools,
+    #trademark {
+      display: none;
+    }
+
+    #notice {
+      padding-block: .125rem;
+
+      span, strong {
+        display: inline;
+        font-size: .875rem;
+        margin-inline-end: .25rem;
+      }
+
+      svg {
+        inline-size: 24px;
+        block-size: 29px;
       }
     }
   }
 
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    align-self: start;
+  .templates {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    align-content: start;
+    gap: .75rem;
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    margin: .75rem 0 0;
+    padding: .25rem;
+    list-style: none;
+    text-align: start;
 
-    @media (min-height: 500px) {
-      margin-block-end: 2.5rem;
+    li {
+      display: grid;
     }
-  }
 
-  h1 {
-    margin-block: 0;
+    button {
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+      padding: .375rem .375rem .625rem;
+      border: 2px solid transparent;
+      border-radius: .75rem;
+      background: var(--surface);
+      font: inherit;
+      color: inherit;
+      text-align: start;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--surface-hover);
+        border-color: var(--accent);
+      }
+    }
+
+    img,
+    .no-picture {
+      display: grid;
+      place-items: center;
+      inline-size: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: .5rem;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .no-picture {
+      background: var(--surface);
+      font-size: .875rem;
+    }
+
+    strong {
+      padding-inline: .25rem;
+    }
+
+    .size {
+      margin-block-start: auto;
+      padding-inline: .25rem;
+      font-size: .75rem;
+      color: var(--accent);
+    }
+
+    .about {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+      padding-inline: .25rem;
+      font-size: .8125rem;
+      line-height: 1.4;
+    }
   }
 
   main {
-    display: flex;
-    place-items: center;
-    text-align: center;
-  }
-
-  .cms-installer__main {
     inline-size: 100%;
     max-inline-size: 780px;
-    min-block-size: 220px;
-    position: relative;
-    padding-top: 2rem;
-  }
-
-  #loader {
-    display: inline-block;
-    margin: 1rem auto;
-  }
-
-  .button {
-    all: revert;
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    border: solid 1px transparent;
-    font-family: inherit;
-    line-height: 1;
-    font-size: 1.125rem;
-    color: white;
-    background-color: rgb(5, 80, 230);
-    padding: 1rem;
-    border-radius: .5rem;
-    font-weight: 600;
-    box-shadow: none;
-    cursor: pointer;
-
-    &:hover {
-      background-color: #0444c4;
-    }
-
-    &:focus {
-      outline: 3px solid rgb(8, 113, 243);
-      outline-offset: 2px;
-    }
+    padding-block-start: .75rem;
   }
 
   h2 {
-    font-size: 1.875rem;
-    font-weight: 600;
-    margin-block-start: 0;
-    line-height: 1.3;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-block: 0 .25rem;
+    line-height: 1.25;
+    text-wrap: balance;
   }
 
   p {
-    color: #545560;
-    margin-block-start: 0;
+    margin-block: 0;
   }
 
-  #cli-output {
-    opacity: .4;
+  #status {
+    font-size: 1.0625rem;
+    max-inline-size: 36rem;
+    margin-inline: auto;
 
-    &.error {
-      opacity: 1;
-      color: #b00;
+    :global(code) {
+      font-size: .9375rem;
+      user-select: all;
     }
   }
 
-  footer {
-    margin-top: 2rem;
+  .hint {
+    max-inline-size: 34rem;
+    margin: .5rem auto 0;
+    font-size: .875rem;
+    text-wrap: balance;
   }
 
-  footer button {
-    background-color: transparent;
-    border: none;
-    opacity: .3;
-    transition: opacity .3s;
+  #loader {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    margin: .75rem auto;
+    border: 4px solid var(--surface-hover);
+    border-block-start-color: var(--accent);
+    border-radius: 50%;
+    animation: spin .9s linear infinite;
+  }
+
+  .visit {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    margin-block-start: .75rem;
+    padding: .75rem 2.25rem;
+    border: 2px solid transparent;
+    border-radius: 3rem;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--button-text);
+    background: var(--button-background) border-box;
+    box-shadow: 0 8px 28px var(--button-glow);
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
 
     &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px var(--button-glow);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  button[aria-disabled="true"] {
+    cursor: progress;
+    opacity: .7;
+  }
+
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  #cli-output {
+    font-size: .875rem;
+  }
+
+  details {
+    max-inline-size: 36rem;
+    margin: .5rem auto 0;
+    font-size: .875rem;
+
+    summary {
       cursor: pointer;
-      opacity: 1;
+    }
+
+    pre {
+      max-block-size: 4.25rem;
+      overflow: auto;
+      margin: .5rem 0 0;
+      padding: .5rem .75rem;
+      border-radius: .5rem;
+      background: var(--surface);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      text-align: start;
+      user-select: text;
+    }
+  }
+
+  .error {
+    color: var(--error);
+  }
+
+  progress {
+    inline-size: 60%;
+    margin-block-start: .5rem;
+    accent-color: var(--accent);
+  }
+
+  .tools {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: .75rem;
+    margin-block-start: .875rem;
+
+    button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .25rem;
+      min-inline-size: 6rem;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: .75rem;
+      background: none;
+      font: inherit;
+      font-size: .8125rem;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* The destructive action stands apart. */
+    .delete {
+      margin-inline-start: 1.5rem;
+    }
+
+    .delete:hover .circle {
+      background: #c4342d;
+      color: #ffffff;
+    }
+  }
+
+  .circle {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+    background: var(--surface);
+    transition: background .2s;
+  }
+
+  .tools button:hover .circle,
+  .tools button[aria-expanded="true"] .circle {
+    background: var(--surface-hover);
+  }
+
+  .tools .spinning .circle {
+    animation: spin 600ms linear infinite;
+  }
+
+  #message {
+    margin-block-start: .25rem;
+    font-size: .875rem;
+
+    &.failed {
+      color: var(--error);
+    }
+  }
+
+  .help-button {
+    position: absolute;
+    inset-block-start: .75rem;
+    inset-inline-end: .75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .375rem .875rem;
+    border: 2px solid transparent;
+    border-radius: 2rem;
+    background: var(--surface);
+    font: inherit;
+    font-size: .875rem;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--surface-hover);
+    }
+  }
+
+  #help {
+    box-sizing: border-box;
+    inline-size: min(36rem, calc(100vw - 2rem));
+    max-block-size: calc(100vh - 2rem);
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--surface-hover);
+    border-radius: 1rem;
+    background: var(--panel);
+    color: var(--text);
+    text-align: start;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .4);
+
+    &::backdrop {
+      background: rgba(5, 13, 36, .55);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+    }
+
+    dl {
+      margin: 0 0 .75rem;
+      font-size: .875rem;
+    }
+
+    dt {
+      margin-block-start: .625rem;
+      font-weight: 700;
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    code {
+      display: block;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+  }
+
+  .link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .plain {
+    padding: .375rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 2rem;
+    background: var(--surface);
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  footer {
+    margin-block-start: auto;
+    padding-block-start: .5rem;
+  }
+
+  #notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .375rem 1.5rem .375rem 1.25rem;
+    border: 2px solid #ffb000;
+    border-radius: 1rem;
+    background: rgba(255, 176, 0, .14);
+    text-align: start;
+
+    span, strong {
+      display: block;
+    }
+
+    span {
+      font-size: .875rem;
+    }
+
+    strong {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* Below an error, the frame must not look like its cause. */
+  .has-error #notice {
+    border-color: var(--surface-hover);
+    background: var(--surface);
+  }
+
+  #trademark {
+    font-size: .75rem;
+    margin-block-start: .25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #loader,
+    .tools .spinning .circle {
+      animation: none;
+    }
+
+    .visit,
+    .visit:hover {
+      transform: none;
+      transition: none;
     }
   }
 </style>

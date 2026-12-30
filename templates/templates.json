@@ -1,0 +1,50 @@
+[
+  {
+    "key": "drupal_cms_starter",
+    "name": "Starter",
+    "description": {
+      "de": "Schlicht, mit dem Nötigsten. Design und Inhalte bringst du selbst mit.",
+      "en": "A simple template with just the basics. Bring your own design, and build what you need."
+    }
+  },
+  {
+    "key": "atelier",
+    "name": "Atelier",
+    "description": {
+      "de": "Marketing-Website aus Canvas-Komponenten, mit zehn fertigen Seiten.",
+      "en": "A marketing site built from Drupal Canvas code components, with ten pages ready."
+    }
+  },
+  {
+    "key": "everbright",
+    "name": "Everbright",
+    "description": {
+      "de": "Ein Portfolio in scharfem Schwarz-Weiß, mit Artikeln und Projekten.",
+      "en": "A portfolio site in sharp black and white, with articles and projects."
+    }
+  },
+  {
+    "key": "forma",
+    "name": "Forma",
+    "description": {
+      "de": "Ein Portfolio in warmen Erdtönen, mit Artikeln und Projekten.",
+      "en": "A portfolio site in warm earthy colors, with articles and projects."
+    }
+  },
+  {
+    "key": "haven",
+    "name": "Haven",
+    "description": {
+      "de": "Helle, warme Vorlage für gemeinnützige Organisationen, mit Blog, Projekten und Spenden.",
+      "en": "A bright, warm site for non-profits, with blog, projects and donations."
+    }
+  },
+  {
+    "key": "drupal_cms_blank",
+    "name": "Blank",
+    "description": {
+      "de": "Nur die Grundfunktionen, für alle, die bei null anfangen.",
+      "en": "The foundational features of Drupal CMS, for those who want to start from scratch."
+    }
+  }
+]

@@ -3,14 +3,8 @@ name: Build for Windows
 on:
   push:
     branches:
-      - main
-      # PR branches that alter the build process should be prefixed with `build/`, so
-      # that this workflow runs.
+      # Branches which alter the build should be prefixed with `build/`.
       - 'build/**'
-  schedule:
-    # Run this workflow every 8 hours to repackage the pre-built Drupal CMS site
-    # with the latest dependencies.
-    - cron: 0 */8 * * *
   workflow_dispatch:
 
 # Since only the x64 architecture is supported on Windows, there's only one job to
@@ -23,7 +17,7 @@ jobs:
       # The extensions and libraries needed to build PHP. These need to be variables so we can
       # use them to generate a cache key.
       # @see https://static-php.dev/en/guide/cli-generator.html
-      PHP_EXTENSIONS: bz2,ctype,curl,dom,filter,gd,iconv,mbstring,opcache,openssl,pdo,pdo_sqlite,phar,session,simplexml,sqlite3,tokenizer,xml,xmlwriter,yaml,zip,zlib
+      PHP_EXTENSIONS: bz2,ctype,curl,dom,filter,gd,iconv,intl,mbstring,opcache,openssl,pdo,pdo_sqlite,phar,session,simplexml,sqlite3,tokenizer,xml,xmlwriter,yaml,zip,zlib
       PHP_VERSION: 8.4
       # Don't publish by default. This is overridden for the release branch, below.
       PUBLISH: never
@@ -31,13 +25,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Check out latest tag
-        if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
-        run: |
-          $LATEST_TAG = git describe --tags --abbrev=0
-          git checkout $LATEST_TAG
-          "LATEST_TAG=$LATEST_TAG" >> $env:GITHUB_ENV
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
@@ -74,6 +61,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         working-directory: build
 
+      # Drupal and some site templates need intl.
+      - name: Check PHP
+        run: ./build/buildroot/bin/php.exe -r "var_dump((new NumberFormatter('de_DE', NumberFormatter::ORDINAL))->format(2)); exit(extension_loaded('intl') ? 0 : 1);"
+
+      - name: Upload PHP
+        uses: actions/upload-artifact@v4
+        with:
+          name: php
+          path: build/buildroot/bin/php.exe
+          retention-days: 14
+
       - name: Set up Node
         uses: actions/setup-node@v6
         with:
@@ -96,34 +94,11 @@ jobs:
           Remove-Item -Recurse -Force ./bin/php.exe
           Copy-Item -Force ./build/buildroot/bin/php.exe ./bin
           npx electron-vite build
-        env:
-          # Upload the source map to Sentry so we can get stack traces from minified code.
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
       # If we're on a PR branch, we don't want Electron Builder to publish the app.
       # On Windows, adding environment variables in PowerShell has a special syntax: see https://github.com/orgs/community/discussions/25713
-      - name: Prepare to publish
-        if: github.ref_name == 'main'
-        run: |
-          # Configure Electron Builder to publish.
-          "PUBLISH=onTagOrDraft" >> $env:GITHUB_ENV
-
-          # Electron Builder needs a token to publish releases.
-          "GH_TOKEN=${{ secrets.GITHUB_TOKEN }}" >> $env:GITHUB_ENV
-
-          # Pre-build the Drupal site.
-          npx electron . --root=drupal --no-server
-          tar -c -z -f prebuilt.tar.gz --directory=drupal .
-          Remove-Item -Path drupal -Recurse -Force
-
       - name: Make application
         run: npx electron-builder --publish=${{ env.PUBLISH }}
-        env:
-          # Set environment variables for Azure Trusted Signing. Electron Builder will
-          # handle that for us automatically.
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
 
       # For manual testing, upload the final artifact if we're not in a release branch.
       - name: Upload distributable
@@ -134,12 +109,3 @@ jobs:
           path: dist/*.exe
           retention-days: 7
 
-      - name: Update prebuilt Drupal code base
-        if: ${{ env.LATEST_TAG }}
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist/Drupal_CMS-Windows.exe
-            dist/Drupal_CMS-Windows.exe.blockmap
-            dist/latest.yml
-          tag_name: ${{ env.LATEST_TAG }}

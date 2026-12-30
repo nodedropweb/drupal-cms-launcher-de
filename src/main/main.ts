@@ -1,53 +1,43 @@
 import {
     app,
     BrowserWindow,
+    dialog,
     ipcMain,
     Menu,
     MessageChannelMain,
+    nativeTheme,
     shell,
 } from 'electron';
 import logger from 'electron-log';
-import { autoUpdater } from 'electron-updater';
 import assert from 'node:assert';
-import { basename, join } from 'node:path';
-import * as Sentry from "@sentry/electron/main";
-import { Drupal } from './Drupal';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { Drupal, type Archive } from './Drupal';
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
 import { PhpCommand } from './PhpCommand';
 import { ComposerCommand } from './ComposerCommand';
+import { fetchPackage, readTemplates, type Template } from './Templates';
 import i18next from "i18next";
-import Store from 'electron-store';
-
-// If the app is packaged, send any uncaught exceptions to Sentry. This has to be done as early
-// as possible, which is why it's all the way up here.
-if (app.isPackaged) {
-    Sentry.init({
-        beforeSend: (event, hint) => {
-            logger.transports.file.readAllLogs().forEach((log) => {
-                hint.attachments ??= [];
-
-                hint.attachments = [{
-                    filename: basename(log.path),
-                    data: log.lines.join('\n'),
-                    contentType: 'text/plain',
-                }];
-            });
-            return event;
-        },
-        dsn: "https://12eb563e258a6344878c10f16bbde85e@o4509476487233536.ingest.de.sentry.io/4509476503683152",
-        // We don't need to send any PII at all, so explicitly disable it. It's disabled
-        // by default, but we don't want it changing unexpectedly.
-        sendDefaultPii: false,
-    });
-}
 
 const resourceDir = app.isPackaged ? process.resourcesPath : app.getAppPath();
 
 // These are initialized by the app.whenReady() callback.
 let argv: CommandLineOptions;
 let drupal: Drupal;
-let settings: Store;
+let mainWindow: BrowserWindow | null = null;
+
+// Only one window per user, two would work on the same website.
+const isFirstInstance: boolean = app.requestSingleInstanceLock();
+if (!isFirstInstance) {
+    app.quit();
+}
+app.on('second-instance', (): void => {
+    if (mainWindow?.isMinimized()) {
+        mainWindow.restore();
+    }
+    mainWindow?.focus();
+});
 
 // The shape of our command-line options, to help the type checker deal with yargs.
 interface CommandLineOptions
@@ -56,14 +46,35 @@ interface CommandLineOptions
     log: string;
     composer: string;
     fixture?: string;
-    settings?: string;
     url?: string;
     timeout: number;
     server: boolean;
     archive: string;
+    templates: string;
+    packages: string;
 }
 
-ipcMain.handle('drupal:start', async ({ sender: win }): Promise<string | null> => {
+function templates (): Promise<Template[]>
+{
+    return readTemplates(argv.templates, argv.packages, app.getLocale().split('-')[0]);
+}
+
+// The templates to choose from, as long as there is no website yet.
+ipcMain.handle('drupal:choices', async () => {
+    if (!drupal.isFresh()) {
+        return [];
+    }
+    try {
+        return (await templates()).map(({ archive, source, ...template }) => template);
+    }
+    catch (e) {
+        // A broken catalogue must not keep anybody from setting up a website.
+        logger.error('The list of templates could not be read.', e);
+        return [];
+    }
+});
+
+ipcMain.handle('drupal:start', async ({ sender: win }, key?: string): Promise<string | null> => {
     // Open a channel to the renderer so we can send progress information in real time.
     const {
         port1: progress,
@@ -74,14 +85,21 @@ ipcMain.handle('drupal:start', async ({ sender: win }): Promise<string | null> =
     win.postMessage('port', null, [fromHere]);
 
     try {
-        await drupal.install(
-            settings.get('useArchive', true) ? argv.archive : false,
-            progress,
-        );
-        // Regardless of how the installation was actually done, never use a pre-built
-        // archive again since it will probably contain outdated dependencies.
-        settings.set('useArchive', false);
-        logger.debug('Permanently disabled pre-built archive.');
+        // The archive is also used again after the site was deleted. Falling back to
+        // Composer then would download everything and take much longer; updates of
+        // the archive come with updates of the app.
+        let archive: Archive = argv.archive;
+        if (key) {
+            // The window only names a template, the path comes from the catalogue.
+            const template = (await templates()).find((t) => t.key === key);
+            assert(template, `There is no package for the template ${key}.`);
+            archive = (signal: AbortSignal) => fetchPackage(
+                template,
+                (done: number, total: number) => progress.postMessage({ done, total, download: true }),
+                signal,
+            );
+        }
+        await drupal.install(archive, progress);
 
         if (argv.server) {
             // Let the renderer know that we're going to start the server.
@@ -94,10 +112,6 @@ ipcMain.handle('drupal:start', async ({ sender: win }): Promise<string | null> =
         }
     }
     catch (e: any) {
-        // Send the exception to Sentry so we can analyze it later, without requiring
-        // users to file a GitHub issue.
-        Sentry.captureException(e);
-
         // If the error was caused by a failed Composer command, it will have an additional
         // `stdout` property with Composer's output.
         throw new Error(e.stdout || e.toString());
@@ -106,20 +120,9 @@ ipcMain.handle('drupal:start', async ({ sender: win }): Promise<string | null> =
         // We're not sending any more progress information.
         progress.close();
 
-        // If we're in CI, we're not checking for updates; there's nothing else to do.
+        // No update check here: updates come from the Microsoft Store.
         if ('CI' in process.env) {
             app.quit();
-        }
-        // We wait until Drupal is up and running before checking for updates because we
-        // don't want to interrupt Drupal's spin-up process. On newer versions of macOS,
-        // the app cannot be auto-updated if it's not in the Applications folder, and will
-        // cause an error. In that situation, skip the update check.
-        else if (process.platform === 'darwin' && ! app.isInApplicationsFolder()) {
-            logger.debug('macOS: Skipping update check because app is not in the Applications folder.');
-        }
-        else {
-            logger.debug('Checking for updates...');
-            await autoUpdater.checkForUpdatesAndNotify();
         }
     }
 });
@@ -139,13 +142,12 @@ ipcMain.handle('drupal:clear-cache', async (): Promise<void> => {
             .run({ cwd });
     }
     catch (e: any) {
-        // Log all relevant information and send the exception to Sentry to help debug it.
+        // Log all relevant information to help debug it.
         logger.error(
             `Cache clear failed: ${e.toString()}`,
             e.stdout.toString(),
             e.stderr.toString(),
         );
-        Sentry.captureException(e);
 
         // Re-throw so that the UI can handle the error.
         throw e;
@@ -161,18 +163,15 @@ ipcMain.handle('drupal:login', async (): Promise<void> => {
     // we don't have a URL.
     assert(typeof drupal.url === 'string');
 
-    const command = [
-        'exec',
-        'drush',
-        '--',
+    // Run Drush with our own PHP. "composer exec drush" starts vendor/bin/drush.bat,
+    // which needs a shell and PHP from the system; a normal Windows computer has neither.
+    const { stdout } = await new PhpCommand(
+        join(drupal.root, 'vendor', 'drush', 'drush', 'drush.php'),
         'user:login',
         '--name=admin',
         `--uri=${drupal.url}`,
         '--no-browser',
-    ];
-    const { stdout } = await new ComposerCommand(...command).run({
-        cwd: drupal.root,
-    })
+    ).run({ cwd: drupal.root });
     logger.debug('Generated one-time login link.');
 
     await shell.openExternal(stdout.toString().trim());
@@ -183,12 +182,68 @@ ipcMain.handle('drupal:visit', async (): Promise<void> => {
     // we don't have a URL.
     assert(typeof drupal.url === 'string');
 
-    await shell.openExternal(drupal.url);
+    await shell.openExternal(await drupal.startUrl());
 });
 
 ipcMain.handle('drupal:destroy', async (): Promise<void> => {
     await drupal.destroy();
 });
+
+// Asked here rather than with confirm() in the window, whose buttons stay English.
+ipcMain.handle('drupal:confirm-delete', async ({ sender }): Promise<boolean> => {
+    const win = BrowserWindow.fromWebContents(sender)!;
+    const { response } = await dialog.showMessageBox(win, {
+        type: 'warning',
+        title: win.getTitle(),
+        message: i18next.t('delete.message'),
+        detail: i18next.t('delete.detail'),
+        buttons: [i18next.t('delete.cancel'), i18next.t('delete.confirm')],
+        defaultId: 0,
+        cancelId: 0,
+        noLink: true,
+    });
+    return response === 1;
+});
+
+// What the window needs to know to offer the right next step.
+ipcMain.handle('drupal:state', async () => ({
+    exists: existsSync(drupal.root),
+    installed: existsSync(drupal.root) && await drupal.isInstalled(),
+    halfInstalled: existsSync(drupal.root) && await drupal.isHalfInstalled(),
+    root: drupal.root,
+}));
+
+ipcMain.handle('drupal:log', async (): Promise<void> => {
+    shell.showItemInFolder(argv.log);
+});
+
+/**
+ * Asks before closing if that would interrupt an installation.
+ */
+async function confirmClose (win: BrowserWindow): Promise<void>
+{
+    const reason = drupal.installing
+        ? 'installing'
+        : drupal.url && await drupal.isHalfInstalled() ? 'setup' : null;
+
+    if (reason) {
+        const { response } = await dialog.showMessageBox(win, {
+            type: 'question',
+            title: win.getTitle(),
+            message: i18next.t(`close.${reason}.message`),
+            detail: i18next.t(`close.${reason}.detail`),
+            buttons: [i18next.t('close.stay'), i18next.t('close.leave')],
+            defaultId: 0,
+            cancelId: 0,
+            noLink: true,
+        });
+        if (response === 0) {
+            return;
+        }
+    }
+    drupal.abort();
+    win.destroy();
+}
 
 // Quit the app when all windows are closed. Normally you'd keep keep the app
 // running on macOS, even with no windows open, since that's the common pattern.
@@ -196,9 +251,40 @@ ipcMain.handle('drupal:destroy', async (): Promise<void> => {
 app.on('window-all-closed', app.quit);
 
 app.whenReady().then(async (): Promise<void> => {
+    if (!isFirstInstance) {
+        return;
+    }
     // Set up internationalization.
     await i18next.init({
         resources: {
+            de: {
+                translation: {
+                    menu: {
+                        about: 'Über',
+                        quit: 'Beenden',
+                    },
+                    serverTimeoutError: 'Der Webserver ist nach {{timeout}} Sekunden nicht gestartet.',
+                    serverExitError: 'Der Webserver wurde beim Start beendet.',
+                    delete: {
+                        message: 'Website wirklich löschen?',
+                        detail: 'Deine Website und alle Inhalte werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.',
+                        cancel: 'Abbrechen',
+                        confirm: 'Website löschen',
+                    },
+                    close: {
+                        installing: {
+                            message: 'Die Einrichtung läuft noch.',
+                            detail: 'Wenn du jetzt schließt, beginnt sie beim nächsten Start von vorn.',
+                        },
+                        setup: {
+                            message: 'Deine Website ist noch nicht fertig eingerichtet.',
+                            detail: 'Wenn du jetzt schließt, wird der Webserver beendet und der Installer im Browser bricht ab.',
+                        },
+                        stay: 'Offen lassen',
+                        leave: 'Trotzdem schließen',
+                    },
+                },
+            },
             en: {
                 translation: {
                     // Command-line option descriptions.
@@ -210,8 +296,9 @@ app.whenReady().then(async (): Promise<void> => {
                         timeout: "How long to wait for the web server to start before timing out, in seconds.",
                         server: "Whether to automatically start the web server once Drupal is installed.",
                         archive: "The path of a .tar.gz archive that contains the pre-built Drupal code base.",
+                        templates: "The directory with the list of templates and their pictures.",
+                        packages: "The directory for the ready-made packages of the templates.",
                         fixture: "The name of a test fixture from which to create the Drupal project.",
-                        settings: "Path of a directory where the settings should be stored.",
                     },
                     // Menu items.
                     menu: {
@@ -219,6 +306,25 @@ app.whenReady().then(async (): Promise<void> => {
                         quit: "Quit",
                     },
                     serverTimeoutError: "The web server did not start after {{timeout}} seconds.",
+                    serverExitError: "The web server quit while starting.",
+                    delete: {
+                        message: "Delete the website?",
+                        detail: "Your site and content will be permanently deleted. You can't undo this.",
+                        cancel: "Cancel",
+                        confirm: "Delete site",
+                    },
+                    close: {
+                        installing: {
+                            message: "The installation is still running.",
+                            detail: "If you close now, it starts over next time.",
+                        },
+                        setup: {
+                            message: "Your website is not set up yet.",
+                            detail: "If you close now, the web server stops and the installer in the browser breaks off.",
+                        },
+                        stay: "Keep open",
+                        leave: "Close anyway",
+                    },
                 },
             },
         },
@@ -232,7 +338,9 @@ app.whenReady().then(async (): Promise<void> => {
         root: {
             type: 'string',
             description: i18next.t('options.root'),
-            default: join(app.getPath('appData'), 'drupal'),
+            // Outside of AppData: a Store package redirects AppData and removes
+            // it on uninstall.
+            default: join(app.getPath('home'), 'Drupal-CMS', 'website'),
         },
         log: {
             type: 'string',
@@ -251,7 +359,8 @@ app.whenReady().then(async (): Promise<void> => {
         timeout: {
             type: 'number',
             description: i18next.t('options.timeout'),
-            default: 5,
+            // Virus scanners can slow down the first start of PHP considerably.
+            default: 60,
         },
         server: {
             type: 'boolean',
@@ -263,15 +372,23 @@ app.whenReady().then(async (): Promise<void> => {
             description: i18next.t('options.archive'),
             default: join(resourceDir, 'prebuilt.tar.gz'),
         },
+        templates: {
+            type: 'string',
+            description: i18next.t('options.templates'),
+            default: join(resourceDir, 'templates'),
+        },
+        packages: {
+            type: 'string',
+            description: i18next.t('options.packages'),
+            // Downloads go here. Like the website, outside of AppData.
+            default: join(app.getPath('home'), 'Drupal-CMS', 'packages'),
+        },
     });
-    // If the app is packaged, replace the menu with a minimalistic one since most default
-    // menu options don't make sense for this app. Otherwise, we're in development and we
-    // want to allow the Drupal code base to be spun up from a test fixture and the settings
-    // to be stored in a custom location.
+    // The default menu is English and doesn't make sense for this app, so remove it,
+    // in unpackaged test runs too. In development we want to allow the Drupal code
+    // base to be spun up from a test fixture.
+    Menu.setApplicationMenu(null);
     if (app.isPackaged) {
-        // The default menu doesn't make sense for this app.
-        Menu.setApplicationMenu(null);
-
         // On macOS, create a minimalistic menu.
         if (process.platform === 'darwin') {
             const menu: Menu = Menu.buildFromTemplate([
@@ -298,10 +415,6 @@ app.whenReady().then(async (): Promise<void> => {
             type: 'string',
             description: i18next.t('options.fixture'),
         });
-        commandLine.option('settings', {
-            type: 'string',
-            description: i18next.t('options.settings'),
-        });
     }
 
     // Parse command-line options and configure the app accordingly.
@@ -319,13 +432,6 @@ app.whenReady().then(async (): Promise<void> => {
     // because the phar file has a shebang line that breaks us due to environment variables not
     // being inherited when this app is launched from the UI.
     ComposerCommand.binary = argv.composer;
-    // Ensure any auto-update errors are logged and send to Sentry.
-    autoUpdater.logger = logger;
-    autoUpdater.on('error', e => Sentry.captureException(e));
-    // Initialize settings (i.e., persistent app state).
-    settings = new Store({
-        cwd: argv.settings,
-    });
     // Initialize the object that manages the Drupal site.
     drupal = new Drupal(
         argv.root,
@@ -334,10 +440,33 @@ app.whenReady().then(async (): Promise<void> => {
     // We're all set; load the UI.
     const win = new BrowserWindow({
         width: 800,
-        height: 500,
+        // Match the system theme before the page is painted.
+        backgroundColor: nativeTheme.shouldUseDarkColors ? '#0b2455' : '#eaf5fd',
+        // Room for the whole page without a scrollbar.
+        height: 610,
+        // A packaged app takes its icon from the executable.
+        icon: app.isPackaged ? undefined : join(app.getAppPath(), 'build', 'icon.png'),
         webPreferences: {
             preload: join(__dirname, '..', 'preload', 'preload.js'),
         },
     });
     win.loadFile(join(__dirname, '..', 'renderer', 'index.html'));
+
+    mainWindow = win;
+    win.on('close', (event): void => {
+        event.preventDefault();
+        void confirmClose(win);
+    });
+
+    // Without a menu there are no zoom shortcuts, so handle them here.
+    win.webContents.on('before-input-event', (event, input): void => {
+        if (input.type !== 'keyDown' || !(input.control || input.meta)) {
+            return;
+        }
+        const step: number | undefined = ({ '+': .5, '=': .5, '-': -.5, '0': 0 } as Record<string, number>)[input.key];
+        if (step !== undefined) {
+            event.preventDefault();
+            win.webContents.setZoomLevel(step ? win.webContents.getZoomLevel() + step : 0);
+        }
+    });
 });

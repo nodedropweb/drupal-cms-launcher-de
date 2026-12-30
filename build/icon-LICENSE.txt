@@ -1,0 +1,4 @@
+The application icon (build/icon.png, icon.svg) shows the Druplicon, the Drupal
+community mascot. It is licensed under the GNU General Public License, version 2
+or later.
+See https://classic.drupal.org/about/media-kit/copyright-and-trademark

@@ -1,5 +1,5 @@
 # This is a global constant, don't change it.
-appId: 'org.drupal.cms-launcher'
+appId: 'org.dcgi.launcher'
 
 # These fuses are largely adapted from Electron Forge's boilerplate.
 electronFuses:
@@ -17,7 +17,10 @@ extraResources:
   # are in the app's resources directory, not the ASAR archive.
   - 'bin/**'
   - prebuilt.tar.gz
+  # The list of templates and their pictures. The packages are not part of the app.
+  - 'templates/**'
   - settings.local.php
+  - personalise.php
 
 files:
   - '!**/bin/**'
@@ -45,15 +48,10 @@ mac:
   # Only generate ZIP files, since DMGs cannot be auto-updated without them anyway.
   target: zip
 
-productName: 'Launch Drupal CMS'
+productName: 'Drupal CMS ausprobieren'
 
 win:
   # The artifact name cannot contain spaces, or it will be renamed before being attached
   # to a GitHub release.
   artifactName: 'Drupal_CMS-Windows.${ext}'
-  azureSignOptions:
-    certificateProfileName: drupal-association-cert-profile
-    codeSigningAccountName: da-trusted-signing-001
-    endpoint: 'https://wus2.codesigning.azure.net/'
-    # Best guess.
-    publisherName: 'Drupal Association'
+  # Unsigned test build. Releases go through the Microsoft Store, which signs them.

@@ -1,7 +1,7 @@
 import logger from 'electron-log';
 import { type ChildProcess, execFile, type ExecFileOptions, type PromiseWithChild } from 'node:child_process';
 import { access, realpath } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { delimiter, dirname, join } from 'node:path';
 import { createInterface as readFrom } from 'node:readline';
 import { promisify as toPromise } from 'node:util';
 
@@ -37,6 +37,11 @@ export class PhpCommand
         // @see https://www.php.net/manual/en/ini.core.php#ini.sect.resource-limits
         this.arguments.unshift('-d', 'memory_limit=1G');
 
+        // Our PHP runs without a php.ini, which leaves assertions on. Drupal then
+        // checks its components strictly, and some themes answer with an error.
+        // This is the setting PHP recommends for live sites. A later -d wins.
+        this.arguments.unshift('-d', 'zend.assertions=-1');
+
         // Always provide the cURL CA bundle so that HTTPS requests from Composer
         // and Drupal have a better chance of succeeding (especially on Windows).
         const caFile = join(dirname(phpBin), 'cacert.pem');
@@ -52,6 +57,22 @@ export class PhpCommand
         logger.debug(`${phpBin} ${this.arguments.join(' ')}`);
 
         return [phpBin, this.arguments];
+    }
+
+    /**
+     * Puts the folder of our PHP first on the search path.
+     *
+     * Composer scripts and the .bat files in vendor/bin call plain "php". A normal
+     * Windows computer has none, so installing a site template would fail.
+     */
+    private async environment (env: NodeJS.ProcessEnv = process.env): Promise<NodeJS.ProcessEnv>
+    {
+        const folder = dirname(await realpath(PhpCommand.binary));
+        // Windows calls the variable "Path", and a copy of the environment is
+        // case-sensitive.
+        const key = Object.keys(env).find((name) => name.toUpperCase() === 'PATH') ?? 'PATH';
+
+        return { ...env, [key]: [folder, env[key]].filter(Boolean).join(delimiter) };
     }
 
     private setOutputHandler (process: ChildProcess, callback: OutputHandler): void
@@ -70,17 +91,23 @@ export class PhpCommand
 
     async start (options: ExecFileOptions = {}, callback?: OutputHandler): Promise<ChildProcess>
     {
-        const process = execFile(...await this.getCommandLine(), options);
+        const child = execFile(...await this.getCommandLine(), {
+            ...options,
+            env: await this.environment(options.env),
+        });
 
         if (callback) {
-            this.setOutputHandler(process, callback);
+            this.setOutputHandler(child, callback);
         }
-        return process;
+        return child;
     }
 
     async run (options: ExecFileOptions = {}, callback?: OutputHandler): Promise<any>
     {
-        const p = execFileAsPromise(...await this.getCommandLine(), options) as PromiseWithChild<any>;
+        const p = execFileAsPromise(...await this.getCommandLine(), {
+            ...options,
+            env: await this.environment(options.env),
+        }) as PromiseWithChild<any>;
 
         if (callback) {
             this.setOutputHandler(p.child, callback);

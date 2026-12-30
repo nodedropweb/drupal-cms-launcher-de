@@ -6,6 +6,34 @@
                 "type": "metapackage",
                 "name": "composer/composer"
             }
+        ],
+        "masterminds/html5": [
+            {
+                "version": "2.13.1",
+                "type": "metapackage",
+                "name": "masterminds/html5"
+            }
+        ],
+        "drupal/project_store": [
+            {
+                "version": "1.0.0-beta1",
+                "type": "metapackage",
+                "name": "drupal/project_store"
+            }
+        ],
+        "drupal/yoast_seo_i18n": [
+            {
+                "version": "1.0.5",
+                "type": "metapackage",
+                "name": "drupal/yoast_seo_i18n"
+            }
+        ],
+        "drupal/dcle": [
+            {
+                "version": "1.0.x-dev",
+                "type": "metapackage",
+                "name": "drupal/dcle"
+            }
         ]
     }
 }

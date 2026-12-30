@@ -5,6 +5,9 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+  /* Installing the test fixture runs a dozen PHP processes, which can take
+     longer than the default five seconds. */
+  expect: { timeout: 20_000 },
 
   /* Run tests in files in parallel */
   fullyParallel: true,

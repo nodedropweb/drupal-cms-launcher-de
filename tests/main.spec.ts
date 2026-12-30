@@ -144,6 +144,17 @@ test.afterEach(async ({}, testInfo) => {
   });
 });
 
+test('delivers files with special characters in their names', async ({}, testInfo) => {
+  const [app, root] = await launchApp(testInfo, '--fixture=basic');
+
+  const page = await visitSite(app);
+  const name = 'Bild (1) über uns.txt';
+  writeFileSync(join(root, 'web', name), 'This file has a difficult name.');
+  await page.goto(new URL(encodeURIComponent(name), page.url()).href);
+  await expect(page.locator('body')).toContainText('This file has a difficult name.');
+  await app.close();
+});
+
 test('happy path', async ({}, testInfo) => {
   const [app, root] = await launchApp(testInfo, '--fixture=basic');
 

@@ -584,7 +584,9 @@ export class Drupal
             // A cache ID of its own keeps OPcache apart from other PHP processes of
             // the same version (e.g. the original launcher). Without it, the server
             // can fail to start with "Opcode handlers are unusable due to ASLR".
-            child = await new PhpCommand('-d', 'opcache.cache_id=dcgi', '-d', 'max_execution_time=600','-d', 'realpath_cache_size=64M', '-d', 'realpath_cache_ttl=3600', '-S', url.substring(7), '.ht.router.php')
+            child = await new PhpCommand('-d', 'opcache.cache_id=dcgi', '-d', 'max_execution_time=600','-d', 'realpath_cache_size=64M', '-d', 'realpath_cache_ttl=3600', '-S', url.substring(7),
+                // Also delivers files with spaces or umlauts in their names.
+                join(app.isPackaged ? process.resourcesPath : app.getAppPath(), 'router.php'))
                 .start({ cwd: this.webRoot() }, checkForServerStart);
             // If PHP gives up, there is no reason to wait for the timeout.
             child.on('close', (): void => {

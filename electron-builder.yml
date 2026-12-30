@@ -21,6 +21,7 @@ extraResources:
   - 'templates/**'
   - settings.local.php
   - personalise.php
+  - router.php
 
 files:
   - '!**/bin/**'

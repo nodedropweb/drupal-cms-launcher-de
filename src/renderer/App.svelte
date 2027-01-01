@@ -725,6 +725,8 @@
       flex-direction: column;
       flex: 1;
       min-block-size: 0;
+      /* A larger window shows more templates side by side. */
+      max-inline-size: none;
     }
 
     h2 {

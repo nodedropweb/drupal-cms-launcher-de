@@ -179,6 +179,9 @@ ipcMain.handle('drupal:login', async (): Promise<void> => {
     const { stdout } = await new PhpCommand(
         join(drupal.root, 'vendor', 'drush', 'drush', 'drush.php'),
         'user:login',
+        // Without a target, the link ends on the profile page with its password
+        // fields, which is confusing right after installing.
+        'admin/dashboard',
         '--name=admin',
         `--uri=${drupal.url}`,
         '--no-browser',

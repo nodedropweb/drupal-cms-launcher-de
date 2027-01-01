@@ -28,3 +28,7 @@ $databases['default']['default'] = [
 // Suppress the warning raised by `skip_permissions_hardening`.
 // @see drupal_cms_installer_install_tasks()
 putenv('IS_DDEV_PROJECT=1');
+
+// Updates during cron are off, but with the method "web" every cron run still
+// starts the background process, which fails on Windows and logs an error.
+$config['automatic_updates.settings']['unattended']['method'] = 'console';

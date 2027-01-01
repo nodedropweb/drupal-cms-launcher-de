@@ -28,7 +28,8 @@ async function launchApp(testInfo: TestInfo, ...options: string[]): Promise<[Ele
         // Without this, a prebuilt.tar.gz lying next to the app would be unpacked
         // instead of installing the test fixture.
         ...(options.some((o) => o.startsWith('--archive=')) ? [] : [`--archive=${testInfo.outputPath('none.tar.gz')}`]),
-        // And without packages there is nothing to choose from.
+        // And without a list of templates there is nothing to choose from.
+        ...(options.some((o) => o.startsWith('--templates=')) ? [] : [`--templates=${testInfo.outputPath('no-templates')}`]),
         ...(options.some((o) => o.startsWith('--packages=')) ? [] : [`--packages=${testInfo.outputPath('no-packages')}`]),
         ...options,
     ],
@@ -139,9 +140,12 @@ test.beforeEach(async ({}, testInfo) => {
 
 test.afterEach(async ({}, testInfo) => {
   // Always attach the log, regardless of success or failure, for forensic purposes.
-  await testInfo.attach('log', {
-    path: testInfo.outputPath('app.log'),
-  });
+  // There is none if the test did not set anything up.
+  if (existsSync(testInfo.outputPath('app.log'))) {
+    await testInfo.attach('log', {
+      path: testInfo.outputPath('app.log'),
+    });
+  }
 });
 
 test('delivers files with special characters in their names', async ({}, testInfo) => {
@@ -381,6 +385,20 @@ test('installed site, and error during cache clear', async ({}, testInfo) => {
   await expect(window.getByText('The cache could not be cleared. Please try again.')).toBeVisible();
   // The button is free again when the operation is done, even if it failed.
   await expect(clearCacheButton).toHaveAttribute('aria-disabled', 'false');
+  await app.close();
+});
+
+test('offers every template of the shipped list for download', async ({}, testInfo) => {
+  const shipped = join(__dirname, '..', 'templates');
+  const entries: { name: string, url?: string }[] = JSON.parse(readFileSync(join(shipped, 'templates.json'), 'utf8'));
+  const [app] = await launchApp(testInfo, '--fixture=basic', `--templates=${shipped}`);
+  const window = await app.firstWindow();
+
+  await expect(window.locator('.templates .size')).toHaveCount(entries.length);
+  for (const { name, url } of entries) {
+    expect(url).toContain('https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/');
+    await expect(button(window, name)).toBeVisible();
+  }
   await app.close();
 });
 

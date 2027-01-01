@@ -5,7 +5,10 @@
     "description": {
       "de": "Schlicht, mit dem Nötigsten. Design und Inhalte bringst du selbst mit.",
       "en": "A simple template with just the basics. Bring your own design, and build what you need."
-    }
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/drupal_cms_starter.tar.gz",
+    "size": 110560708,
+    "sha256": "09bf1a1218ab460beb0b927e8ceeb5e6810aff1f45a19e0584400d48f1fefaf6"
   },
   {
     "key": "atelier",
@@ -13,7 +16,10 @@
     "description": {
       "de": "Marketing-Website aus Canvas-Komponenten, mit zehn fertigen Seiten.",
       "en": "A marketing site built from Drupal Canvas code components, with ten pages ready."
-    }
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/atelier.tar.gz",
+    "size": 180315726,
+    "sha256": "aec352737594f1b526dd689735e01d79c940f0e989f95dbd240065e604543524"
   },
   {
     "key": "everbright",
@@ -21,7 +27,10 @@
     "description": {
       "de": "Ein Portfolio in scharfem Schwarz-Weiß, mit Artikeln und Projekten.",
       "en": "A portfolio site in sharp black and white, with articles and projects."
-    }
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/everbright.tar.gz",
+    "size": 128969461,
+    "sha256": "a7a76190999c4642e5b8eb8467a0a55f014e54b51f25d42ebe3fe306d13234a9"
   },
   {
     "key": "forma",
@@ -29,7 +38,10 @@
     "description": {
       "de": "Ein Portfolio in warmen Erdtönen, mit Artikeln und Projekten.",
       "en": "A portfolio site in warm earthy colors, with articles and projects."
-    }
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/forma.tar.gz",
+    "size": 154440498,
+    "sha256": "83a556e79d05d3b753e420498fc5eb274bd9f7f8d4f69ae462c5aa102a7244a7"
   },
   {
     "key": "haven",
@@ -37,7 +49,10 @@
     "description": {
       "de": "Helle, warme Vorlage für gemeinnützige Organisationen, mit Blog, Projekten und Spenden.",
       "en": "A bright, warm site for non-profits, with blog, projects and donations."
-    }
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/haven.tar.gz",
+    "size": 150903953,
+    "sha256": "c5433e1575d950a4e59cb0a49eb231709e00a91d3a22ab8fb49a9c5ce25fac1f"
   },
   {
     "key": "drupal_cms_blank",
@@ -45,6 +60,262 @@
     "description": {
       "de": "Nur die Grundfunktionen, für alle, die bei null anfangen.",
       "en": "The foundational features of Drupal CMS, for those who want to start from scratch."
-    }
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/drupal_cms_blank.tar.gz",
+    "size": 108538207,
+    "sha256": "fccfc144adc542fdc69fd648ccb7da3c28740a07d7a054f9ab1c41f4fc52256a"
+  },
+  {
+    "key": "archimedes",
+    "name": "Archimedes",
+    "description": {
+      "de": "Schulwebsite mit Startseiten, Blog und Newsletter.",
+      "en": "A school website with landing pages, blog and newsletter."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/archimedes.tar.gz",
+    "size": 114518356,
+    "sha256": "3f78e959efbe00e28631f99fc5e0c6c645cec9e3a8b511930ac99967ca149416"
+  },
+  {
+    "key": "art_gallery",
+    "name": "Art Gallery",
+    "description": {
+      "de": "Für Kunstschaffende und Galerien: Werke, Ausstellungen und Großansicht der Bilder.",
+      "en": "For artists and galleries: artworks, exhibitions and a lightbox."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/art_gallery.tar.gz",
+    "size": 146838517,
+    "sha256": "371aa93a9a788f6f7b1ac72f8d6987cf7bf75c831107a81aceff1103188962da"
+  },
+  {
+    "key": "cafe",
+    "name": "Cafe",
+    "description": {
+      "de": "Für ein Café: Speisekarte mit Preisen, Öffnungszeiten, Anfahrt und Catering-Anfrage.",
+      "en": "For an independent cafe: menus, opening hours, visit information and catering."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/cafe.tar.gz",
+    "size": 147606385,
+    "sha256": "f771bf7095d14da04a02040a448a57c1f1d0c3384b3b6af9501daa6d22585d66"
+  },
+  {
+    "key": "caresphere",
+    "name": "CareSphere",
+    "description": {
+      "de": "Für gemeinnützige Organisationen, Vereine und soziale Initiativen.",
+      "en": "For non-profits, community groups and social initiatives."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/caresphere.tar.gz",
+    "size": 254126315,
+    "sha256": "af9c5bfff3debfb251eb2ba97312575ddc463cbf25b84990718d77e8e5e2c9fd"
+  },
+  {
+    "key": "convene",
+    "name": "Convene",
+    "description": {
+      "de": "Veranstaltungsseite mit Programm, Vortragenden, Sponsoren und Anmeldung.",
+      "en": "An event site with programme, speakers, sponsors and registration."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/convene.tar.gz",
+    "size": 216847828,
+    "sha256": "f27c31e8508b2799cd2ed083e03687f2e46dc8e2b494fc6bb0dd0269c5f812a3"
+  },
+  {
+    "key": "convivial_gov",
+    "name": "Convivial GovCMS",
+    "description": {
+      "de": "Website für Ministerien und Behörden mit redaktionsfreundlichen Bausteinen.",
+      "en": "A government site with editor-friendly components."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/convivial_gov.tar.gz",
+    "size": 166330348,
+    "sha256": "3e230bd8abb872e8a7e0f6a4f0eafde68f5be30b7d3dbc73e4d8acd646d4165e"
+  },
+  {
+    "key": "dashi",
+    "name": "Dashi",
+    "description": {
+      "de": "Food-Magazin mit Rezepten und Artikeln, auf Deutsch, Englisch und Spanisch.",
+      "en": "A food magazine with recipes and articles in several languages."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/dashi.tar.gz",
+    "size": 115875006,
+    "sha256": "2650d3dba139fc849e521823c9738c63ea36987a9f5dee1f955e7f122061e069"
+  },
+  {
+    "key": "educare",
+    "name": "Educare",
+    "description": {
+      "de": "Für Schulen und Hochschulen: Studiengänge, Zulassung, Campusleben, Neuigkeiten.",
+      "en": "For schools and universities: programmes, admissions, student life and news."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/educare.tar.gz",
+    "size": 243073553,
+    "sha256": "d4512a710ca73db91a99e6b86419417a200f53e8cbb5db1b137c90a8bd6736f0"
+  },
+  {
+    "key": "goodwell",
+    "name": "Goodwell",
+    "description": {
+      "de": "Für Versicherungen, mit Beitragsrechner und Formularen.",
+      "en": "For insurance businesses, with quote calculator and forms."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/goodwell.tar.gz",
+    "size": 307342651,
+    "sha256": "0019a89cc1dbba96ab553b8abc83b2a82ec691aa1496262dc31a4921d3f3fb7f"
+  },
+  {
+    "key": "gov_starter",
+    "name": "GovStarter",
+    "description": {
+      "de": "Behördenwebsite nach US-Vorbild: Leistungen, Neuigkeiten und Kontakt.",
+      "en": "A US government agency site: services, news and contact."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/gov_starter.tar.gz",
+    "size": 117579053,
+    "sha256": "acbfc367a45a5b60151fd9e301169bedfa090841bfae6aba182c6e5721ed6f94"
+  },
+  {
+    "key": "healthcare",
+    "name": "Healthcare",
+    "description": {
+      "de": "Für Kliniken und Gesundheitsversorger: Leistungen, Behandelnde und Standorte.",
+      "en": "For health care providers: services, practitioners and locations."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/healthcare.tar.gz",
+    "size": 469240392,
+    "sha256": "8d643cac9cec685b685d4a048879a2f327e7b54ee4b15f08b6affbdc13830b0a"
+  },
+  {
+    "key": "horizonaid",
+    "name": "Horizon Aid",
+    "description": {
+      "de": "Für Hilfsorganisationen: Länder, Programme, Veranstaltungen, Berichte und Spenden.",
+      "en": "For humanitarian NGOs: countries, programmes, events, resources and donations."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/horizonaid.tar.gz",
+    "size": 250041646,
+    "sha256": "01c6a1e48b1b72289cdfdeb24fc4edcac4c92929ac2d614807b9658923bc9221"
+  },
+  {
+    "key": "hourglass_inc",
+    "name": "Hourglass INC",
+    "description": {
+      "de": "Unternehmensseite für Software- und B2B-Anbieter, in kräftigem Orange.",
+      "en": "A corporate site for B2B and SaaS organisations."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/hourglass_inc.tar.gz",
+    "size": 188306743,
+    "sha256": "a09f5393df108680ac72855e2ade1de25f45b2dbdc44809b3ecefe292e5fe4d2"
+  },
+  {
+    "key": "local",
+    "name": "Local Council",
+    "description": {
+      "de": "Website einer Gemeinde oder Stadtverwaltung mit Dienstleistungen und Navigation.",
+      "en": "A local council website with services and navigation."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/local.tar.gz",
+    "size": 114439041,
+    "sha256": "1ec426894b9a75bbb2526eb5d676422d08f723d19488b817cbb623c01f16221f"
+  },
+  {
+    "key": "mercury_demo",
+    "name": "Mercury Demo",
+    "description": {
+      "de": "Zeigt das Theme Mercury und alle seine Bausteine.",
+      "en": "Showcases the Mercury theme and its components."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/mercury_demo.tar.gz",
+    "size": 137454263,
+    "sha256": "5756d1b244b4fc3bfd78d2c2936902dd73355512787f4e52719ddec37bce1e4f"
+  },
+  {
+    "key": "lupus_decoupled_starter",
+    "name": "Nuxt Starter",
+    "description": {
+      "de": "Für Entwickler: Drupal als Backend eines entkoppelten Nuxt-Frontends.",
+      "en": "For developers: a decoupled Nuxt frontend starter."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/lupus_decoupled_starter.tar.gz",
+    "size": 110073020,
+    "sha256": "be50589dc6a4cf662ec9895924566a16bf3e1dba558b78e4bfd27328d513373d"
+  },
+  {
+    "key": "provus_edu",
+    "name": "Provus EDU",
+    "description": {
+      "de": "Website für Hochschulen mit Studienangeboten und Bewerbung.",
+      "en": "A college website with programmes and applications."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/provus_edu.tar.gz",
+    "size": 276482519,
+    "sha256": "7c8742ad1d4ffa91d6e2f074942c521c4f0913618e9b4bd6a4b0f279bee13033"
+  },
+  {
+    "key": "pulse",
+    "name": "Pulse",
+    "description": {
+      "de": "Gesundheitsportal mit Themen, Forschung, Artikeln und Fragen und Antworten.",
+      "en": "A health platform with topics, research, articles and FAQs."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/pulse.tar.gz",
+    "size": 153884376,
+    "sha256": "45b4b014c54e26f9f47cc3d75dddbb8fdb88f4fb2b191fccebbb87c6c35eb59d"
+  },
+  {
+    "key": "saplings",
+    "name": "Saplings",
+    "description": {
+      "de": "Für Betriebe vor Ort, gezeigt am Beispiel einer Gärtnerei.",
+      "en": "For local businesses, demonstrated with a plant nursery."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/saplings.tar.gz",
+    "size": 188281003,
+    "sha256": "4cd885c36a834bb535c54e0df6f330ee440d806453d3e6bae6b03bd01aa7bfb0"
+  },
+  {
+    "key": "summit",
+    "name": "Summit",
+    "description": {
+      "de": "Konferenzseite mit Vortragsvorschlägen, Abstimmung und Programmplanung.",
+      "en": "A conference site with session proposals, voting and scheduling."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/summit.tar.gz",
+    "size": 149512786,
+    "sha256": "065ecb9b06fb0f80c139b98bab2ac4d82af72350e435738536262cc3ffd5baad"
+  },
+  {
+    "key": "rightup",
+    "name": "The Rightup",
+    "description": {
+      "de": "Nachrichtenseite und Magazin mit Rubriken, Podcasts und Suche.",
+      "en": "A news site and magazine with categories, podcasts and search."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/rightup.tar.gz",
+    "size": 271633350,
+    "sha256": "b96300c6cd6f69c24fd6c013e2038ceb4f8869bcf834fdf6afaada05cb9086dc"
+  },
+  {
+    "key": "varbase_starter",
+    "name": "Varbase Starter",
+    "description": {
+      "de": "Startpunkt für eine Website auf Basis von Varbase, mit Blog und Suche.",
+      "en": "A starting point for a Varbase site, with blog and search."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/varbase_starter.tar.gz",
+    "size": 258045921,
+    "sha256": "c4fe843ecbb7cc7b8f7addeb19467c64df41c3bf7fbdb093387ad918054b4a14"
+  },
+  {
+    "key": "agora_transparency",
+    "name": "Ágora Transparency",
+    "description": {
+      "de": "Transparenzportal für Gemeinden, Behörden und Organisationen, die Rechenschaft veröffentlichen.",
+      "en": "A transparency and open government site for councils and public bodies."
+    },
+    "url": "https://github.com/nodedropweb/drupal-cms-vorlagen/releases/download/pakete-1/agora_transparency.tar.gz",
+    "size": 110600958,
+    "sha256": "58a716eeb33fd0eb8d5fb29ed4514de980cd5f7f9ca59f04f4431cff1fa70e6c"
   }
 ]

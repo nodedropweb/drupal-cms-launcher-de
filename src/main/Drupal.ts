@@ -220,6 +220,7 @@ export class Drupal
             logger.debug(`Using pre-built archive: ${archive}`);
             if (existsSync(archive)) {
                 await this.extractArchive(archive, progress);
+                progress?.postMessage({ step: 'setup' });
                 // Settings are created here and not shipped in the archive, so that
                 // every site gets its own hash salt.
                 await this.prepareSettings();
@@ -251,9 +252,10 @@ export class Drupal
                         done++;
                     }
                     // Send the output line and progress information to the renderer.
-                    progress?.postMessage({ done, total, composer: true });
+                    progress?.postMessage({ step: 'packages', done, total });
                 });
         }
+        progress?.postMessage({ step: 'setup' });
         await this.allowOlderModules();
         await this.addGermanInstaller();
         await this.prepareSettings();
@@ -345,7 +347,7 @@ export class Drupal
 
         // Send progress information twice per second while extracting the archive.
         const interval = setInterval((): void => {
-            progress?.postMessage({ done, total, detail: file });
+            progress?.postMessage({ step: 'unpack', done, total });
         }, 500);
 
         // Extract the archive and, regardless of success or failure, stop sending progress
@@ -392,7 +394,7 @@ export class Drupal
 
         await mkdir(this.root, { recursive: true });
         const interval = setInterval((): void => {
-            progress?.postMessage({ done, total, detail: file });
+            progress?.postMessage({ step: 'unpack', done, total });
         }, 500);
 
         try {

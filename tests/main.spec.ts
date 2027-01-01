@@ -255,6 +255,35 @@ test("no clean up if server doesn't start", async ({}, testInfo) => {
   }
 });
 
+test('shows the steps of the setup, with the running one marked', async ({}, testInfo) => {
+  const [app] = await launchApp(
+      testInfo,
+      '--fixture=basic',
+      `--composer=${join(__dirname, 'fixtures', 'composer-slow.php')}`,
+  );
+  const window = await app.firstWindow();
+
+  await expect(window.locator('.steps li')).toHaveCount(3);
+  await expect(window.locator('.steps li[aria-current=step]')).toContainText('Install packages');
+  await expect(window.locator('.steps li[aria-current=step] progress')).toBeVisible();
+  // The clock of the running step moves.
+  await expect(window.locator('.steps li[aria-current=step] .time')).toHaveText('0:02');
+  // Meanwhile tips are shown, one at a time, and the user can leaf through them.
+  const tips = window.getByRole('region', { name: 'Tips about Drupal' });
+  await expect(tips.locator('.slide.active h3')).toHaveText('Windows is for trying things out');
+  await button(window, 'Next tip').click();
+  await expect(tips.locator('.slide.active h3')).toHaveText('Why not Windows?');
+  await button(window, 'Previous tip').click();
+  await expect(tips.locator('.slide.active h3')).toHaveText('Windows is for trying things out');
+  await button(window, 'Previous tip').click();
+  await expect(tips.locator('.slide.active h3')).toHaveText('Update before you go live');
+  // It goes on by itself, although the mouse and the focus are still on the buttons.
+  await expect(tips.locator('.slide.active h3')).toHaveText('Windows is for trying things out', { timeout: 14_000 });
+  await button(window, 'Pause the tips').click();
+  await expect(button(window, 'Continue the tips')).toBeVisible();
+  await app.close();
+});
+
 test('closing during the setup asks first', async ({}, testInfo) => {
   const [app, root] = await launchApp(testInfo, '--fixture=basic');
 

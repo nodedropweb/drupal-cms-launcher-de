@@ -95,15 +95,26 @@ ipcMain.handle('drupal:start', async ({ sender: win }, key?: string): Promise<st
             assert(template, `There is no package for the template ${key}.`);
             archive = (signal: AbortSignal) => fetchPackage(
                 template,
-                (done: number, total: number) => progress.postMessage({ done, total, download: true }),
+                (done: number, total: number) => progress.postMessage({ step: 'download', done, total }),
                 signal,
             );
+        }
+        // The window lists the steps ahead, so that none looks like a standstill.
+        if (drupal.isFresh()) {
+            const ready: boolean = typeof archive === 'function' || existsSync(archive);
+            const download: boolean = Boolean(key && (await templates()).find((t) => t.key === key)?.download);
+            progress.postMessage({ steps: [
+                ...(download ? ['download'] : []),
+                ready ? 'unpack' : 'packages',
+                'setup',
+                ...(argv.server ? ['server'] : []),
+            ] });
         }
         await drupal.install(archive, progress);
 
         if (argv.server) {
             // Let the renderer know that we're going to start the server.
-            progress.postMessage({ server: true });
+            progress.postMessage({ step: 'server' });
 
             return drupal.serve(argv.url, argv.timeout);
         }
@@ -441,7 +452,7 @@ app.whenReady().then(async (): Promise<void> => {
     const win = new BrowserWindow({
         width: 800,
         // Match the system theme before the page is painted.
-        backgroundColor: nativeTheme.shouldUseDarkColors ? '#0b2455' : '#eaf5fd',
+        backgroundColor: nativeTheme.shouldUseDarkColors ? '#061538' : '#edf6fe',
         // Room for the whole page without a scrollbar.
         height: 610,
         // A packaged app takes its icon from the executable.

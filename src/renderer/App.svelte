@@ -10,8 +10,10 @@
     import LogIcon from '@phosphor-icons/core/regular/file-text.svg?component';
     import HelpIcon from '@phosphor-icons/core/regular/question.svg?component';
     import RocketIcon from '@phosphor-icons/core/fill/rocket-launch-fill.svg?component';
+    import CheckIcon from '@phosphor-icons/core/bold/check-bold.svg?component';
     // The Druplicon, GPL v2 or later (see build/icon-LICENSE.txt).
     import druplicon from '../../icon.svg?url';
+    import Tips from './Tips.svelte';
     import i18next from "i18next";
     import { createI18nStore } from "svelte-i18next";
 
@@ -61,13 +63,55 @@
                         own: 'Selbst einrichten',
                         ownText: 'Mit dem Drupal-Installer im Browser. Das dauert länger.',
                     },
+                    tips: {
+                        region: 'Tipps zu Drupal',
+                        previous: 'Vorheriger Tipp',
+                        next: 'Nächster Tipp',
+                        pause: 'Tipps anhalten',
+                        play: 'Tipps weiterlaufen lassen',
+                        live: {
+                            title: 'Windows ist zum Ausprobieren da',
+                            text: 'Für den Live-Betrieb unterstützt Drupal Windows nicht: Seit Drupal 11.3 gilt das als veraltet, ab Drupal 12 ist damit Schluss. Zum Entwickeln darfst du Windows weiter nutzen.',
+                        },
+                        why: {
+                            title: 'Warum nicht Windows?',
+                            text: 'Die Drupal-Entwickler können Windows nicht automatisch testen, und für Windows-Fehler finden sich schwer Prüfer. Außerdem wird immer seltener auf Windows gehostet.',
+                        },
+                        wsl: {
+                            title: 'Unter Windows lieber mit WSL',
+                            text: 'Das Windows-Subsystem für Linux bringt ein echtes Linux auf deinen Rechner. In unseren Tests war eine Installation dort vier- bis fünfmal so schnell.',
+                        },
+                        ddev: {
+                            title: 'Für eigene Projekte: DDEV',
+                            text: 'Dieses Programm ist zum Kennenlernen. Zum Arbeiten empfiehlt die Drupal-Community DDEV: Webserver, PHP und Datenbank passen zusammen, auf jedem Rechner im Team gleich.',
+                        },
+                        slow: {
+                            title: 'Warum dauert das so lange?',
+                            text: 'Drupal besteht aus sehr vielen Dateien. In unseren Messungen ging unter Windows der größte Teil der Rechenzeit dafür drauf, sie zu öffnen.',
+                        },
+                        login: {
+                            title: 'Anmelden ohne Passwort',
+                            text: 'Ist alles fertig, klicke auf „Anmelden“. Du bist dann als Administrator angemeldet.',
+                        },
+                        update: {
+                            title: 'Vor dem Start aktualisieren',
+                            text: 'Deine Vorlage hat den Stand von dem Tag, an dem sie gepackt wurde. Bevor deine Website online geht, bring Drupal und die Module auf den neuesten Stand.',
+                        },
+                    },
                     progress: {
-                        label: 'Fortschritt der Installation',
-                        init: 'Wird vorbereitet …',
-                        extracting: 'Dateien werden entpackt ({{percent}} %)',
-                        downloading: 'Vorlage wird heruntergeladen ({{percent}} %)',
+                        label: 'Schritte der Installation',
+                        step: {
+                            download: 'Vorlage herunterladen',
+                            unpack: 'Dateien entpacken',
+                            packages: 'Pakete installieren',
+                            setup: 'Website einrichten',
+                            server: 'Webserver starten',
+                        },
+                        done: 'erledigt',
+                        percent: '{{percent}} %',
+                        setup: 'Drupal legt neue Schlüssel an und baut seine Zwischenspeicher auf. Das dauert oft am längsten.',
                         resolving: 'Pakete werden ermittelt …',
-                        packages: 'Pakete werden installiert ({{done}} von {{total}})',
+                        packages: 'Paket {{done}} von {{total}}',
                     },
                     button: {
                         setup: 'Website einrichten',
@@ -165,13 +209,55 @@
                         own: 'Set it up yourself',
                         ownText: 'With the Drupal installer in the browser. This takes longer.',
                     },
+                    tips: {
+                        region: 'Tips about Drupal',
+                        previous: 'Previous tip',
+                        next: 'Next tip',
+                        pause: 'Pause the tips',
+                        play: 'Continue the tips',
+                        live: {
+                            title: 'Windows is for trying things out',
+                            text: 'Drupal does not support Windows for live sites: deprecated since Drupal 11.3, and over with Drupal 12. You can keep developing on Windows.',
+                        },
+                        why: {
+                            title: 'Why not Windows?',
+                            text: 'The Drupal developers cannot test Windows automatically, and it is hard to find reviewers for Windows bugs. Also, fewer and fewer sites are hosted on Windows.',
+                        },
+                        wsl: {
+                            title: 'On Windows, better use WSL',
+                            text: 'The Windows Subsystem for Linux puts a real Linux on your computer. In our tests, an installation there was four to five times as fast.',
+                        },
+                        ddev: {
+                            title: 'For your own projects: DDEV',
+                            text: 'This program is for getting to know Drupal. For real work, the Drupal community recommends DDEV: web server, PHP and database fit together, the same on every computer in your team.',
+                        },
+                        slow: {
+                            title: 'Why does this take so long?',
+                            text: 'Drupal consists of a great many files. In our measurements on Windows, most of the computing time went into opening them.',
+                        },
+                        login: {
+                            title: 'Log in without a password',
+                            text: 'When everything is ready, click “Log in”. You are then logged in as the administrator.',
+                        },
+                        update: {
+                            title: 'Update before you go live',
+                            text: 'Your template is as current as the day it was packed. Before your website goes online, update Drupal and the modules.',
+                        },
+                    },
                     progress: {
-                        label: 'Installation progress',
-                        init: 'Initializing...',
-                        extracting: 'Extracting archive ({{percent}}% done)',
-                        downloading: 'Downloading the template ({{percent}}% done)',
+                        label: 'Steps of the installation',
+                        step: {
+                            download: 'Download the template',
+                            unpack: 'Unpack the files',
+                            packages: 'Install packages',
+                            setup: 'Set up the website',
+                            server: 'Start the web server',
+                        },
+                        done: 'done',
+                        percent: '{{percent}}%',
+                        setup: 'Drupal creates new keys and builds its caches. This often takes the longest.',
                         resolving: 'Resolving packages...',
-                        packages: 'Installing packages ({{done}} of {{total}})',
+                        packages: 'Package {{done}} of {{total}}',
                     },
                     button: {
                         setup: 'Set up website',
@@ -244,7 +330,12 @@
     let halfInstalled: boolean = false;
     let root: string = '';
     let siteExists: boolean = false;
-    let detail: string = '';
+    type Step = 'download' | 'unpack' | 'packages' | 'setup' | 'server';
+    // The steps of the setup, the running one, and when each one started.
+    let steps: Step[] = [];
+    let current: number = 0;
+    let started: number[] = [];
+    let now: number = 0;
     let progress: [number, number] | null = null;
     let errorKind: string = '';
     let errorText: string = '';
@@ -261,6 +352,13 @@
         : phase === 'done' ? 'installed'
         : phase;
     $: isWorking = ['starting', 'installing', 'server', 'deleting'].includes(phase);
+    // Tips fill the waiting time while the steps of a setup are shown.
+    $: showTips = isWorking && steps.length > 0;
+    $: tips = ['live', 'why', 'wsl', 'ddev', 'slow', 'login', 'update'].map((key) => ({
+        key,
+        title: $i18n.t(`tips.${key}.title`),
+        text: $i18n.t(`tips.${key}.text`),
+    }));
 
     // Event handler when we receive progress information from the main process.
     function onProgress (event: any): void
@@ -271,34 +369,33 @@
         }
         const data = event.data;
 
+        if (data.steps) {
+            steps = data.steps;
+            current = 0;
+            started = [now = Date.now()];
+            phase = 'installing';
+            return;
+        }
         // Drupal is installed and we're going to start the web server.
-        if (data.server) {
-            phase = 'server';
-            detail = '';
+        phase = data.step === 'server' ? 'server' : 'installing';
+        const index = steps.indexOf(data.step);
+        if (index > current) {
+            current = index;
+            started[index] = now = Date.now();
             progress = null;
         }
-        else {
-            phase = 'installing';
-            const { done, total } = data;
-            progress = [done, total];
-
-            // Composer's own output is English, so only its progress is shown. If the
-            // detail is the name of an archive, show how much of it we've extracted.
-            if (data.download) {
-                detail = $i18n.t('progress.downloading', { percent: Math.round((done / total) * 100) });
-            }
-            else if (data.composer) {
-                detail = total
-                    ? $i18n.t('progress.packages', { done, total })
-                    : $i18n.t('progress.resolving');
-            }
-            else if (data.detail?.endsWith('.tar.gz')) {
-                detail = $i18n.t('progress.extracting', { percent: Math.round((done / total) * 100) });
-            }
-            else {
-                detail = $i18n.t('progress.init');
-            }
+        // Composer's own output is English, so only its progress is shown.
+        if (data.total) {
+            progress = [data.done, data.total];
         }
+    }
+
+    // Minutes and seconds, from the start of a step to the start of the next one.
+    function duration (from: number | undefined, to: number): string
+    {
+        // A step which was skipped has no start of its own.
+        const seconds = from === undefined ? 0 : Math.max(0, Math.round((to - from) / 1000));
+        return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
     }
     window.addEventListener('message', (event): void => {
         if (event.source === window && event.data === 'port') {
@@ -310,7 +407,10 @@
     {
         phase = next;
         url = null;
-        detail = message = errorText = '';
+        message = errorText = '';
+        if (next !== 'server') {
+            steps = [];
+        }
         progress = null;
         showMore = false;
     }
@@ -446,16 +546,18 @@
     onMount(() => {
         startDrupal();
         const timer = setInterval(refreshState, 15000);
+        const clock = setInterval(() => now = Date.now(), 1000);
         window.addEventListener('focus', refreshState);
         return () => {
             clearInterval(timer);
+            clearInterval(clock);
             window.removeEventListener('focus', refreshState);
         };
     });
 
 </script>
 
-<div class="cms-installer" class:has-error={phase === 'error'} class:choosing={phase === 'choose'}>
+<div class="cms-installer" class:has-error={phase === 'error'} class:choosing={phase === 'choose'} class:tipping={showTips}>
   <button class="help-button" type="button" popovertarget="help">
     <HelpIcon width="20" height="20" aria-hidden="true" />
     {$i18n.t('help.title')}
@@ -475,7 +577,10 @@
   </div>
 
   <header>
-    <img src={druplicon} alt="" width="54" height="59" />
+    <!-- The rings turn while something is going on. -->
+    <span class="core" class:busy={isWorking}>
+      <img src={druplicon} alt="" width="54" height="59" />
+    </span>
     <h1>{$i18n.t('appName')}</h1>
   </header>
 
@@ -495,8 +600,8 @@
     {#if phase === 'error'}
       <p id="status" role="alert">{$i18n.t(`error.${errorKind}`)}</p>
     {/if}
-    <!-- The progress bar takes over once there is progress to show. -->
-    {#if isWorking && !progress}
+    <!-- The list of steps takes over once it is known what will happen. -->
+    {#if isWorking && !steps.length}
       <div id="loader" aria-hidden="true"></div>
     {/if}
 
@@ -553,16 +658,49 @@
       </button>
     {/if}
 
-    {#if progress}
-      <div>
-        {#if progress[1]}
-          <progress aria-label={$i18n.t('progress.label')} value={progress[0]} max={progress[1]}></progress>
-        {:else}
-          <progress aria-label={$i18n.t('progress.label')}></progress>
-        {/if}
+    {#if showTips}
+      <div class="waiting">
+      <ol class="steps" aria-label={$i18n.t('progress.label')}>
+        {#each steps as step, i (step)}
+          <li class:done={i < current} class:current={i === current} aria-current={i === current ? 'step' : undefined}>
+            <span class="mark" aria-hidden="true">
+              {#if i < current}<CheckIcon width="14" height="14" />{/if}
+            </span>
+            <span class="label">
+              {$i18n.t(`progress.step.${step}`)}
+              {#if i < current}<span class="hidden">({$i18n.t('progress.done')})</span>{/if}
+            </span>
+            {#if i <= current}
+              <span class="time">{duration(started[i], i < current ? started[i + 1] ?? started[current] : now)}</span>
+            {/if}
+            {#if i === current}
+              <div class="running">
+                {#if progress}
+                  <progress aria-label={$i18n.t(`progress.step.${step}`)} value={progress[0]} max={progress[1]}></progress>
+                {:else}
+                  <progress aria-label={$i18n.t(`progress.step.${step}`)}></progress>
+                {/if}
+                {#if step === 'setup'}
+                  <span>{$i18n.t('progress.setup')}</span>
+                {:else if step === 'packages'}
+                  <span>{progress ? $i18n.t('progress.packages', { done: progress[0], total: progress[1] }) : $i18n.t('progress.resolving')}</span>
+                {:else if progress}
+                  <span>{$i18n.t('progress.percent', { percent: Math.round((progress[0] / progress[1]) * 100) })}</span>
+                {/if}
+              </div>
+            {/if}
+          </li>
+        {/each}
+      </ol>
+      <Tips {tips} labels={{
+          region: $i18n.t('tips.region'),
+          previous: $i18n.t('tips.previous'),
+          next: $i18n.t('tips.next'),
+          pause: $i18n.t('tips.pause'),
+          play: $i18n.t('tips.play'),
+      }} />
       </div>
     {/if}
-    <div id="cli-output">{detail}</div>
 
     {#if phase === 'error'}
       <details>
@@ -618,7 +756,8 @@
   <footer>
     <aside id="notice">
       <!-- A penguin of our own, not the original Tux drawing. -->
-      <svg width="40" height="49" viewBox="0 0 92 112" aria-hidden="true">
+      <span class="ring">
+      <svg width="30" height="37" viewBox="0 0 92 112" aria-hidden="true">
         <ellipse cx="30" cy="104" rx="18" ry="7" fill="#ffb000"/>
         <ellipse cx="62" cy="104" rx="18" ry="7" fill="#ffb000"/>
         <path d="M46 4C25 4 19 21 19 36c0 10-15 24-15 42 0 8 6 8 13-2 2 18 13 28 29 28s27-10 29-28c7 10 13 10 13 2 0-18-15-32-15-42C73 21 67 4 46 4z" fill="#14181f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
@@ -629,6 +768,7 @@
         <circle cx="53" cy="30" r="3.5" fill="#14181f"/>
         <path d="M34 41c4-6 20-6 24 0-4 8-20 8-24 0z" fill="#ffb000"/>
       </svg>
+      </span>
       <p><span>{$i18n.t('notice.windows')}</span><strong>{$i18n.t('notice.linux')}</strong></p>
     </aside>
     <p id="trademark">{$i18n.t('trademark')}</p>
@@ -638,8 +778,16 @@
 <style>
   :global {
     :root {
-      --background: linear-gradient(165deg, #ffffff 0%, #eaf5fd 55%, #cfe6fa 100%);
-      --background-base: #eaf5fd;
+      --background:
+        radial-gradient(60rem 28rem at 50% -10rem, rgba(0, 160, 240, .22), transparent 70%),
+        radial-gradient(40rem 24rem at 105% 105%, rgba(110, 80, 255, .14), transparent 70%),
+        linear-gradient(170deg, #ffffff 0%, #edf6fe 55%, #d5e9fb 100%);
+      --background-base: #edf6fe;
+      --line: rgba(18, 40, 95, .16);
+      --grid: rgba(6, 120, 190, .2);
+      --glow: rgba(0, 140, 220, .35);
+      /* A narrow technical face which Windows ships, with fallbacks elsewhere. */
+      --display: Bahnschrift, "DIN Alternate", system-ui, sans-serif;
       --panel: #ffffff;
       --text: #12285f;
       --surface: rgba(18, 40, 95, .07);
@@ -655,8 +803,14 @@
     @media (prefers-color-scheme: dark) {
       :root {
         color-scheme: dark;
-        --background: linear-gradient(165deg, #16418a 0%, #0b2455 45%, #050d24 100%);
-        --background-base: #0b2455;
+        --background:
+          radial-gradient(60rem 28rem at 50% -10rem, rgba(0, 170, 255, .34), transparent 70%),
+          radial-gradient(40rem 24rem at 105% 105%, rgba(140, 90, 255, .24), transparent 70%),
+          linear-gradient(170deg, #0b2a66 0%, #061538 50%, #02061a 100%);
+        --background-base: #061538;
+        --line: rgba(150, 205, 255, .22);
+        --grid: rgba(95, 208, 255, .17);
+        --glow: rgba(95, 208, 255, .6);
         --panel: #0e2a63;
         --text: #ffffff;
         --surface: rgba(255, 255, 255, .1);
@@ -671,7 +825,9 @@
 
     html {
       min-height: 100%;
-      background: var(--background-base) var(--background) fixed;
+      background-color: var(--background-base);
+      background-image: var(--background);
+      background-attachment: fixed;
     }
 
     body {
@@ -699,16 +855,92 @@
     text-align: center;
   }
 
+  /* The floor under everything: a grid running to the horizon. */
+  .cms-installer::before {
+    content: '';
+    position: fixed;
+    inset-inline: -40%;
+    inset-block-end: 0;
+    block-size: 55vh;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    transform: perspective(20rem) rotateX(58deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(transparent, #000 80%);
+  }
+
+  .core {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 5.5rem;
+    block-size: 5.5rem;
+    margin-inline: auto;
+  }
+
+  .core::before,
+  .core::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .core::before {
+    inset: 0;
+    border: 2px solid transparent;
+    border-block-color: var(--accent);
+    filter: drop-shadow(0 0 6px var(--glow));
+  }
+
+  .core::after {
+    inset: .4rem;
+    border: 1px dashed var(--line);
+  }
+
+  .core.busy::before {
+    animation: spin 4s linear infinite;
+  }
+
+  .core.busy::after {
+    animation: spin 14s linear infinite reverse;
+  }
+
   header img {
     display: block;
-    margin-inline: auto;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35));
+    filter: drop-shadow(0 0 12px var(--glow));
+  }
+
+  /* With steps and tips to show, the header needs less room. */
+  .tipping header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+
+    .core {
+      inline-size: 3.75rem;
+      block-size: 3.75rem;
+    }
+
+    img {
+      inline-size: 32px;
+      block-size: 35px;
+    }
+
+    h1 {
+      margin: 0;
+    }
   }
 
   h1 {
     margin-block: .25rem 0;
+    font-family: var(--display);
     font-size: 1.25rem;
     font-weight: 600;
+    letter-spacing: .05em;
     line-height: 1.25;
   }
 
@@ -716,7 +948,7 @@
   .choosing {
     block-size: 100vh;
 
-    header img {
+    header .core {
       display: none;
     }
 
@@ -734,24 +966,33 @@
     }
 
     #message,
-    #cli-output,
     .tools,
     #trademark {
       display: none;
     }
 
+    footer {
+      max-inline-size: none;
+    }
+
     #notice {
       padding-block: .125rem;
 
-      span, strong {
+      p span,
+      p strong {
         display: inline;
         font-size: .875rem;
         margin-inline-end: .25rem;
       }
 
+      .ring {
+        inline-size: 2rem;
+        block-size: 2rem;
+      }
+
       svg {
-        inline-size: 24px;
-        block-size: 29px;
+        inline-size: 18px;
+        block-size: 22px;
       }
     }
   }
@@ -764,6 +1005,8 @@
     flex: 1;
     min-block-size: 0;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
     margin: .75rem 0 0;
     padding: .25rem;
     list-style: none;
@@ -778,7 +1021,7 @@
       flex-direction: column;
       gap: .25rem;
       padding: .375rem .375rem .625rem;
-      border: 2px solid transparent;
+      border: 1px solid var(--line);
       border-radius: .75rem;
       background: var(--surface);
       font: inherit;
@@ -789,6 +1032,7 @@
       &:hover {
         background: var(--surface-hover);
         border-color: var(--accent);
+        box-shadow: 0 0 1.25rem var(--glow);
       }
     }
 
@@ -838,8 +1082,11 @@
   }
 
   h2 {
-    font-size: 1.75rem;
+    font-family: var(--display);
+    font-size: 1.875rem;
     font-weight: 700;
+    letter-spacing: .01em;
+    text-shadow: 0 0 1.25rem var(--glow);
     margin-block: 0 .25rem;
     line-height: 1.25;
     text-wrap: balance;
@@ -915,8 +1162,161 @@
     outline-offset: 3px;
   }
 
-  #cli-output {
-    font-size: .875rem;
+  /* The steps and the tips stand side by side if the window is wide enough. */
+  .waiting {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    margin-block-start: .75rem;
+    text-align: start;
+  }
+
+  .waiting :global(.tips) {
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .waiting {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+
+    li {
+      position: relative;
+      border: 1px solid transparent;
+      display: grid;
+      grid-template-columns: 1.5rem 1fr auto;
+      align-items: center;
+      column-gap: .75rem;
+      padding: .25rem .75rem;
+      border-radius: .75rem;
+    }
+
+    li:not(.done, .current) .label {
+      opacity: .65;
+    }
+
+    /* A line of light joins the steps and shows how far it has come. */
+    li:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      inset-inline-start: calc(1.5rem - 1px);
+      inset-block: 1.875rem -.125rem;
+      inline-size: 2px;
+      background: var(--line);
+    }
+
+    li.current:not(:last-child)::after {
+      inset-block-start: 2.125rem;
+    }
+
+    li.done::after {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--glow);
+    }
+
+    .current {
+      border-color: var(--line) !important;
+      background: var(--surface);
+      box-shadow: inset 0 1px 0 var(--line), 0 0 1.5rem rgba(0, 0, 0, .18);
+      padding-block: .5rem;
+      font-weight: 700;
+    }
+
+    .mark {
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      border: 2px solid var(--surface-hover);
+      border-radius: 50%;
+    }
+
+    .done .mark {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--background-base);
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    .current .mark {
+      border-width: 3px;
+      border-block-start-color: var(--accent);
+      border-inline-end-color: var(--accent);
+      animation: spin .9s linear infinite;
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    .time {
+      font-family: var(--display);
+      font-size: .875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .running {
+      grid-column: 2 / -1;
+      font-variant-numeric: tabular-nums;
+      font-size: .8125rem;
+      font-weight: 400;
+    }
+
+    progress {
+      display: block;
+      appearance: none;
+      inline-size: 100%;
+      block-size: .5rem;
+      margin-block: .375rem .25rem;
+      border: 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: var(--surface-hover);
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    progress::-webkit-progress-bar {
+      background: var(--surface-hover);
+    }
+
+    /* Moving stripes: even a full or slow bar shows that work goes on. */
+    progress::-webkit-progress-value {
+      border-radius: 1rem;
+      background: repeating-linear-gradient(115deg, var(--accent) 0 .625rem, color-mix(in srgb, var(--accent) 55%, transparent) .625rem 1.25rem);
+      background-size: 200% 100%;
+      animation: stripes 1.2s linear infinite;
+    }
+
+    progress:indeterminate {
+      background: repeating-linear-gradient(115deg, var(--accent) 0 .625rem, var(--surface-hover) .625rem 1.25rem);
+      background-size: 200% 100%;
+      animation: stripes 1.2s linear infinite;
+    }
+
+    progress:indeterminate::-webkit-progress-bar {
+      background: transparent;
+    }
+  }
+
+  .hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* One stripe pair is 1.25rem wide, measured along the slant. */
+  @keyframes -global-stripes {
+    to {
+      background-position: -1.379rem 0;
+    }
   }
 
   details {
@@ -944,12 +1344,6 @@
 
   .error {
     color: var(--error);
-  }
-
-  progress {
-    inline-size: 60%;
-    margin-block-start: .5rem;
-    accent-color: var(--accent);
   }
 
   .tools {
@@ -1099,37 +1493,104 @@
   }
 
   footer {
+    inline-size: 100%;
+    max-inline-size: 780px;
     margin-block-start: auto;
     padding-block-start: .5rem;
   }
 
+  /* A panel like the others, in amber so that nobody overlooks it. */
   #notice {
-    display: inline-flex;
+    --amber: #ffb000;
+    position: relative;
+    display: flex;
+    justify-content: center;
     align-items: center;
     gap: 1rem;
-    padding: .375rem 1.5rem .375rem 1.25rem;
-    border: 2px solid #ffb000;
+    padding: .375rem 1.25rem;
+    border: 1px solid var(--line);
     border-radius: 1rem;
-    background: rgba(255, 176, 0, .14);
+    background: linear-gradient(90deg, rgba(255, 176, 0, .18), var(--surface) 38%, var(--surface) 62%, rgba(255, 176, 0, .18));
+    box-shadow: inset 0 1px 0 var(--line);
+    backdrop-filter: blur(12px);
     text-align: start;
 
-    span, strong {
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      border: 0 solid var(--amber);
+      filter: drop-shadow(0 0 5px rgba(255, 176, 0, .7));
+      pointer-events: none;
+    }
+
+    &::before {
+      inset-block-start: -1px;
+      inset-inline-start: -1px;
+      border-block-start-width: 2px;
+      border-inline-start-width: 2px;
+      border-start-start-radius: 1rem;
+    }
+
+    &::after {
+      inset-block-end: -1px;
+      inset-inline-end: -1px;
+      border-block-end-width: 2px;
+      border-inline-end-width: 2px;
+      border-end-end-radius: 1rem;
+    }
+
+    .ring {
+      position: relative;
+      display: grid;
+      place-items: center;
+      inline-size: 3.25rem;
+      block-size: 3.25rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 2px solid transparent;
+        border-block-color: var(--amber);
+        border-radius: 50%;
+        filter: drop-shadow(0 0 6px rgba(255, 176, 0, .7));
+      }
+    }
+
+    p span,
+    p strong {
       display: block;
     }
 
-    span {
+    p span {
       font-size: .875rem;
     }
 
-    strong {
-      font-size: 1.0625rem;
+    p strong {
+      font-family: var(--display);
+      font-size: 1.1875rem;
+      letter-spacing: .02em;
+      text-shadow: 0 0 1rem rgba(255, 176, 0, .55);
     }
   }
 
   /* Below an error, the frame must not look like its cause. */
   .has-error #notice {
-    border-color: var(--surface-hover);
     background: var(--surface);
+
+    &::before,
+    &::after {
+      border-color: var(--line);
+      filter: none;
+    }
+
+    .ring::before {
+      border-block-color: var(--line);
+      filter: none;
+    }
   }
 
   #trademark {
@@ -1139,7 +1600,15 @@
 
   @media (prefers-reduced-motion: reduce) {
     #loader,
-    .tools .spinning .circle {
+    .core.busy::before,
+    .core.busy::after,
+    .tools .spinning .circle,
+    .steps .current .mark,
+    .steps progress:indeterminate {
+      animation: none;
+    }
+
+    .steps progress::-webkit-progress-value {
       animation: none;
     }
 

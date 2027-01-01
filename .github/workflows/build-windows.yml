@@ -18,7 +18,7 @@ jobs:
       # The extensions and libraries needed to build PHP. These need to be variables so we can
       # use them to generate a cache key.
       # @see https://static-php.dev/en/guide/cli-generator.html
-      PHP_EXTENSIONS: bz2,ctype,curl,dom,filter,gd,iconv,intl,mbstring,opcache,openssl,pdo,pdo_sqlite,phar,session,simplexml,sqlite3,tokenizer,xml,xmlwriter,yaml,zip,zlib
+      PHP_EXTENSIONS: bz2,ctype,curl,dom,filter,gd,iconv,intl,mbstring,opcache,openssl,pdo,pdo_sqlite,phar,session,simplexml,sodium,sqlite3,tokenizer,xml,xmlwriter,yaml,zip,zlib
       PHP_VERSION: 8.4
       # Don't publish by default. This is overridden for the release branch, below.
       PUBLISH: never
@@ -77,10 +77,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         working-directory: build
 
-      # Drupal and some site templates need intl.
+      # Drupal and some site templates need intl and sodium.
       - name: Check PHP
         run: |
-          ./build/buildroot/bin/php.exe -r "var_dump((new NumberFormatter('de_DE', NumberFormatter::ORDINAL))->format(2)); exit(extension_loaded('intl') ? 0 : 1);"
+          ./build/buildroot/bin/php.exe -r "var_dump((new NumberFormatter('de_DE', NumberFormatter::ORDINAL))->format(2)); exit(extension_loaded('intl') && extension_loaded('sodium') ? 0 : 1);"
 
       - name: Check AVIF
         run: |

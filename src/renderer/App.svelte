@@ -28,6 +28,7 @@
                         choose: 'Womit willst du starten?',
                         installing: 'Installation läuft …',
                         server: 'Webserver startet …',
+                        warm: 'Startseite wird vorbereitet …',
                         setup: 'Jetzt deine Website einrichten',
                         ready: 'Deine Website ist bereit',
                         installed: 'Installation abgeschlossen',
@@ -106,10 +107,12 @@
                             packages: 'Pakete installieren',
                             setup: 'Website einrichten',
                             server: 'Webserver starten',
+                            warm: 'Startseite vorbereiten',
                         },
                         done: 'erledigt',
                         percent: '{{percent}} %',
                         setup: 'Drupal legt neue Schlüssel an und baut seine Zwischenspeicher auf. Das dauert oft am längsten.',
+                        warm: 'Die Startseite wird schon einmal aufgebaut, damit sie nachher schnell erscheint.',
                         resolving: 'Pakete werden ermittelt …',
                         packages: 'Paket {{done}} von {{total}}',
                     },
@@ -172,6 +175,7 @@
                         choose: 'What do you want to start with?',
                         installing: 'Installing...',
                         server: 'Starting web server...',
+                        warm: 'Preparing the front page ...',
                         setup: 'Now set up your website',
                         ready: 'Your website is ready',
                         installed: 'Installation complete!',
@@ -252,10 +256,12 @@
                             packages: 'Install packages',
                             setup: 'Set up the website',
                             server: 'Start the web server',
+                            warm: 'Prepare the front page',
                         },
                         done: 'done',
                         percent: '{{percent}}%',
                         setup: 'Drupal creates new keys and builds its caches. This often takes the longest.',
+                        warm: 'The front page is built once now, so that it appears quickly afterwards.',
                         resolving: 'Resolving packages...',
                         packages: 'Package {{done}} of {{total}}',
                     },
@@ -330,7 +336,7 @@
     let halfInstalled: boolean = false;
     let root: string = '';
     let siteExists: boolean = false;
-    type Step = 'download' | 'unpack' | 'packages' | 'setup' | 'server';
+    type Step = 'download' | 'unpack' | 'packages' | 'setup' | 'server' | 'warm';
     // The steps of the setup, the running one, and when each one started.
     let steps: Step[] = [];
     let current: number = 0;
@@ -350,6 +356,7 @@
 
     $: heading = phase === 'running' ? (installed ? 'ready' : 'setup')
         : phase === 'done' ? 'installed'
+        : phase === 'server' && steps[current] === 'warm' ? 'warm'
         : phase;
     $: isWorking = ['starting', 'installing', 'server', 'deleting'].includes(phase);
     // Tips fill the waiting time while the steps of a setup are shown.
@@ -377,7 +384,7 @@
             return;
         }
         // Drupal is installed and we're going to start the web server.
-        phase = data.step === 'server' ? 'server' : 'installing';
+        phase = ['server', 'warm'].includes(data.step) ? 'server' : 'installing';
         const index = steps.indexOf(data.step);
         if (index > current) {
             current = index;
@@ -682,6 +689,8 @@
                 {/if}
                 {#if step === 'setup'}
                   <span>{$i18n.t('progress.setup')}</span>
+                {:else if step === 'warm'}
+                  <span>{$i18n.t('progress.warm')}</span>
                 {:else if step === 'packages'}
                   <span>{progress ? $i18n.t('progress.packages', { done: progress[0], total: progress[1] }) : $i18n.t('progress.resolving')}</span>
                 {:else if progress}

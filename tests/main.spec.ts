@@ -469,6 +469,38 @@ test('choose a template, also after deleting', async ({}, testInfo) => {
   await app.close();
 });
 
+test('visits the front page of a ready-made website before calling it ready', async ({}, testInfo) => {
+  const directories = templateDirectories(testInfo);
+
+  // Turn the package into an installed website with an image far down the page,
+  // which notes every visit.
+  const source = testInfo.outputPath('prebuilt');
+  const files = join(source, 'web', 'sites', 'default', 'files');
+  mkdirSync(files, { recursive: true });
+  const code = `$db = new PDO('sqlite:.ht.sqlite');`
+      + `$db->exec('CREATE TABLE key_value (collection TEXT, name TEXT, value BLOB)');`
+      + `$db->exec("INSERT INTO key_value VALUES ('state', 'install_task', 's:4:\\"done\\";')");`;
+  await new PhpCommand('-r', code).run({ cwd: files });
+  const note = `<?php file_put_contents(__DIR__ . '/visits.txt', $_SERVER['REQUEST_URI'] . "\\n", FILE_APPEND);`;
+  writeFileSync(join(source, 'web', 'index.php'),
+      `${note} ?><div style="height:9000px"></div><img src="/picture.php" loading="lazy">`);
+  writeFileSync(join(source, 'web', 'picture.php'), note);
+  const tar = process.platform === 'win32'
+      ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
+  execFileSync(tar, ['-czf', testInfo.outputPath('packages', 'demo.tar.gz'), '-C', source, 'web']);
+
+  const [app, root] = await launchApp(testInfo, ...directories);
+  const window = await app.firstWindow();
+  await button(window, 'Demo template').click();
+  await expect(window.getByRole('heading', { name: 'Your website is ready' })).toBeVisible({ timeout: 60_000 });
+  const visits = readFileSync(join(root, 'web', 'visits.txt'), 'utf8').split('\n');
+  expect(visits).toContain('/');
+  expect(visits).toContain('/picture.php');
+  // The hidden window is gone again.
+  expect(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length)).toBe(1);
+  await app.close();
+});
+
 test('set it up yourself instead of choosing a template', async ({}, testInfo) => {
   const [app] = await launchApp(testInfo, '--fixture=basic', ...templateDirectories(testInfo));
   const window = await app.firstWindow();

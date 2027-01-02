@@ -18,6 +18,7 @@ import { hideBin } from 'yargs/helpers';
 import { PhpCommand } from './PhpCommand';
 import { ComposerCommand } from './ComposerCommand';
 import { fetchPackage, readTemplates, type Template } from './Templates';
+import { warmUp } from './warmUp';
 import i18next from "i18next";
 
 const resourceDir = app.isPackaged ? process.resourcesPath : app.getAppPath();
@@ -99,6 +100,10 @@ ipcMain.handle('drupal:start', async ({ sender: win }, key?: string): Promise<st
                 signal,
             );
         }
+        // A new website from a ready-made package is installed already, so its front
+        // page can be prepared before the user opens it.
+        const prepare: boolean = Boolean(key) && argv.server && drupal.isFresh();
+
         // The window lists the steps ahead, so that none looks like a standstill.
         if (drupal.isFresh()) {
             const ready: boolean = typeof archive === 'function' || existsSync(archive);
@@ -108,6 +113,7 @@ ipcMain.handle('drupal:start', async ({ sender: win }, key?: string): Promise<st
                 ready ? 'unpack' : 'packages',
                 'setup',
                 ...(argv.server ? ['server'] : []),
+                ...(prepare ? ['warm'] : []),
             ] });
         }
         await drupal.install(archive, progress);
@@ -116,7 +122,12 @@ ipcMain.handle('drupal:start', async ({ sender: win }, key?: string): Promise<st
             // Let the renderer know that we're going to start the server.
             progress.postMessage({ step: 'server' });
 
-            return drupal.serve(argv.url, argv.timeout);
+            const url: string = await drupal.serve(argv.url, argv.timeout);
+            if (prepare && await drupal.isInstalled()) {
+                progress.postMessage({ step: 'warm' });
+                await warmUp(url, BrowserWindow.fromWebContents(win)!);
+            }
+            return url;
         }
         else {
             return null;

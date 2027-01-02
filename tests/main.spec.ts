@@ -184,7 +184,7 @@ test('happy path', async ({}, testInfo) => {
 
   // Confirm that the German installer was added and its scripts ran, without
   // leaving a repository for it behind.
-  expect(composerJson.require['drupal/dcle']).toBe('1.0.x-dev@dev');
+  expect(composerJson.require['drupal/dcle']).toBe('^1.0.0-alpha2');
   expect(JSON.stringify(composerJson.repositories)).not.toContain('installer');
   expect(existsSync(join(root, 'web', 'profiles', 'contrib', 'drupal_cms_installer_de', 'composer.json'))).toBe(true);
   expect(existsSync(join(root, 'theme-fix.ran'))).toBe(true);

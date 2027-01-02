@@ -75,8 +75,9 @@ export class Drupal
             ['require', '--no-update', 'masterminds/html5:2.13.1 as 2.12.0 || ^2.14'],
 
             // What the German installer needs. dcle translates the content of the
-            // site templates.
-            ['require', '--no-update', 'drupal/project_store:^1@beta', 'drupal/yoast_seo_i18n:^1.0', 'drupal/dcle:1.0.x-dev@dev'],
+            // site templates. Only require releases: a development version has no
+            // ZIP file, so Composer would need Git, which most computers lack.
+            ['require', '--no-update', 'drupal/project_store:^1@beta', 'drupal/yoast_seo_i18n:^1.0', 'drupal/dcle:^1.0.0-alpha2'],
 
             // Finally, install dependencies. We suppress the progress bar because it
             // looks lame when streamed to the renderer.

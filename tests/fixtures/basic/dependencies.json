@@ -30,7 +30,7 @@
         ],
         "drupal/dcle": [
             {
-                "version": "1.0.x-dev",
+                "version": "1.0.0-alpha2",
                 "type": "metapackage",
                 "name": "drupal/dcle"
             }

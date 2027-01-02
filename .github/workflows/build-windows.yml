@@ -23,7 +23,7 @@ jobs:
       # Don't publish by default. This is overridden for the release branch, below.
       PUBLISH: never
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -45,7 +45,7 @@ jobs:
 
       - id: cache-php
         name: Cache PHP interpreter
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/buildroot/bin
           key: php-${{ env.CACHE_KEY }}
@@ -87,7 +87,7 @@ jobs:
           ./build/buildroot/bin/php.exe -r 'ob_start(); imageavif(imagecreatetruecolor(20, 20)); exit(strlen(ob_get_clean()) > 0 ? 0 : 1);'
 
       - name: Upload PHP
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: php
           path: build/buildroot/bin/php.exe
@@ -100,7 +100,7 @@ jobs:
 
       - name: Cache dependencies
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules
           key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
@@ -124,7 +124,7 @@ jobs:
       # For manual testing, upload the final artifact if we're not in a release branch.
       - name: Upload distributable
         if: ${{ env.PUBLISH == 'never' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app
           path: dist/*.exe

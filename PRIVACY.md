@@ -2,7 +2,7 @@
 
 Gilt für das Programm, das Drupal CMS auf deinem Windows-Rechner zum Ausprobieren einrichtet. Stand: Januar 2027. [English below](#privacy-statement)
 
-**Verantwortlich:** [Name, Anschrift und Kontaktadresse ergänzen]
+**Verantwortlich:** Joachim Namyslo, Gabelsberger Str. 12, 95326 Kulmbach, Deutschland, E-Mail: info (at) wskg.de
 
 ## Kurz gesagt
 
@@ -32,7 +32,7 @@ Du kannst die Website im Programm löschen und das Programm deinstallieren. Den 
 
 Applies to the program which sets up Drupal CMS on your Windows computer to try it out. As of January 2027.
 
-**Controller:** [add name, postal address and contact]
+**Controller:** Joachim Namyslo, Gabelsberger Str. 12, 95326 Kulmbach, Germany, email: info (at) wskg.de
 
 ## In short
 

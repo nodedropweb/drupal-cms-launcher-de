@@ -210,6 +210,10 @@ ipcMain.handle('drupal:visit', async (): Promise<void> => {
     await shell.openExternal(await drupal.startUrl());
 });
 
+ipcMain.handle('drupal:privacy', async (): Promise<void> => {
+    await shell.openExternal('https://github.com/nodedropweb/drupal-cms-launcher-de/blob/deutsch/PRIVACY.md');
+});
+
 ipcMain.handle('drupal:destroy', async (): Promise<void> => {
     await drupal.destroy();
 });

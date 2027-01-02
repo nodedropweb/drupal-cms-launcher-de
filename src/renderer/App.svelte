@@ -182,6 +182,9 @@
                         folderA: 'In diesem Ordner:',
                         errorQ: 'Etwas klappt nicht. Was nun?',
                         errorA: 'Klicke auf „Erneut versuchen“. Bleibt der Fehler, steht die genaue Meldung im Protokoll.',
+                        privacyQ: 'Was passiert mit meinen Daten?',
+                        privacyA: 'Das Programm sammelt nichts über dich und schickt keine Fehlerberichte. Zum Einrichten lädt es Dateien aus dem Internet, etwa die Vorlage von GitHub.',
+                        privacyOpen: 'Datenschutzerklärung öffnen',
                     },
                     notice: {
                         windows: 'Windows ist gut zum Ausprobieren.',
@@ -355,6 +358,9 @@
                         folderA: 'In this folder:',
                         errorQ: 'Something does not work. What now?',
                         errorA: 'Click “Try again”. If the error stays, the log has the exact message.',
+                        privacyQ: 'What happens to my data?',
+                        privacyA: 'The program collects nothing about you and sends no error reports. To set things up it downloads files from the internet, for example the template from GitHub.',
+                        privacyOpen: 'Open the privacy statement',
                     },
                     notice: {
                         windows: 'Windows is fine for trying things out.',
@@ -620,11 +626,14 @@
   <div id="help" popover>
     <h2>{$i18n.t('help.title')}</h2>
     <dl>
-      {#each ['setup', 'close', 'login', 'folder', 'error'] as topic}
+      {#each ['setup', 'close', 'login', 'folder', 'error', 'privacy'] as topic}
         <dt>{$i18n.t(`help.${topic}Q`)}</dt>
         <dd>
           {$i18n.t(`help.${topic}A`)}
           {#if topic === 'folder'}<code>{root}</code>{/if}
+          {#if topic === 'privacy'}
+            <button class="plain" type="button" onclick={() => drupal('privacy')}>{$i18n.t('help.privacyOpen')}</button>
+          {/if}
         </dd>
       {/each}
     </dl>

@@ -72,7 +72,7 @@
                         play: 'Tipps weiterlaufen lassen',
                         live: {
                             title: 'Windows ist zum Ausprobieren da',
-                            text: 'Für den Live-Betrieb unterstützt Drupal Windows nicht: Seit Drupal 11.3 gilt das als veraltet, ab Drupal 12 ist damit Schluss. Zum Entwickeln darfst du Windows weiter nutzen.',
+                            text: 'Für den Live-Betrieb unterstützt Drupal Windows nicht: Seit Drupal 11.3 war das veraltet, mit Drupal 12 ist Schluss. Zum Entwickeln darfst du Windows weiter nutzen.',
                         },
                         why: {
                             title: 'Warum nicht Windows?',
@@ -89,6 +89,30 @@
                         slow: {
                             title: 'Warum dauert das so lange?',
                             text: 'Drupal besteht aus sehr vielen Dateien. In unseren Messungen ging unter Windows der größte Teil der Rechenzeit dafür drauf, sie zu öffnen.',
+                        },
+                        canvas: {
+                            title: 'Seiten bauen mit Canvas',
+                            text: 'Mit Drupal Canvas ziehst du Bausteine auf die Seite und siehst sofort, wie sie aussieht. In Drupal CMS ist das der normale Weg, Seiten zu gestalten.',
+                        },
+                        recipes: {
+                            title: 'Rezepte sparen Klickarbeit',
+                            text: 'Ein Rezept installiert Module und stellt sie in einem Rutsch passend ein. Auch die Vorlagen in diesem Programm sind mit Rezepten gebaut.',
+                        },
+                        eca: {
+                            title: 'Abläufe automatisieren',
+                            text: 'Mit ECA legst du fest: Wenn dies passiert, tu das, zum Beispiel eine E-Mail schicken. Du klickst die Regel zusammen, statt zu programmieren.',
+                        },
+                        ai: {
+                            title: 'KI ist freiwillig',
+                            text: 'Auf Wunsch entwirft Drupal CMS mit KI Seiten aus einer Beschreibung und schlägt Bildbeschreibungen vor. Dafür brauchst du einen Zugang bei einem KI-Anbieter.',
+                        },
+                        check: {
+                            title: 'KI prüfen, nicht blind vertrauen',
+                            text: 'Lies nach, was die KI schreibt. Und was du ihr gibst, geht an den Anbieter: Kläre den Datenschutz, bevor du echte Daten verwendest.',
+                        },
+                        mcp: {
+                            title: 'Assistenten von außen: MCP',
+                            text: 'Über das Model Context Protocol können KI-Assistenten mit deiner Website arbeiten. Das Drupal-Modul dafür ist noch eine Beta, also erst einmal nur zum Ausprobieren.',
                         },
                         login: {
                             title: 'Anmelden ohne Passwort',
@@ -239,6 +263,30 @@
                             title: 'Why does this take so long?',
                             text: 'Drupal consists of a great many files. In our measurements on Windows, most of the computing time went into opening them.',
                         },
+                        canvas: {
+                            title: 'Build pages with Canvas',
+                            text: 'With Drupal Canvas you drag components onto a page and see the result at once. In Drupal CMS this is the usual way to design pages.',
+                        },
+                        recipes: {
+                            title: 'Recipes save clicking',
+                            text: 'A recipe installs modules and configures them in one go. The templates in this program are built with recipes, too.',
+                        },
+                        eca: {
+                            title: 'Automate your routines',
+                            text: 'With ECA you say: when this happens, do that, for example send an email. You click the rule together instead of writing code.',
+                        },
+                        ai: {
+                            title: 'AI is optional',
+                            text: 'If you like, Drupal CMS uses AI to draft pages from a description and to suggest alt texts. You need an account with an AI provider for that.',
+                        },
+                        check: {
+                            title: 'Check what AI writes',
+                            text: 'Read what the AI writes before you use it. What you give it goes to the provider, so sort out data protection before using real data.',
+                        },
+                        mcp: {
+                            title: 'Outside assistants: MCP',
+                            text: 'Through the Model Context Protocol AI assistants can work with your website. The Drupal module for it is still a beta, so only try it out for now.',
+                        },
                         login: {
                             title: 'Log in without a password',
                             text: 'When everything is ready, click “Log in”. You are then logged in as the administrator.',
@@ -361,7 +409,7 @@
     $: isWorking = ['starting', 'installing', 'server', 'deleting'].includes(phase);
     // Tips fill the waiting time while the steps of a setup are shown.
     $: showTips = isWorking && steps.length > 0;
-    $: tips = ['live', 'why', 'wsl', 'ddev', 'slow', 'login', 'update'].map((key) => ({
+    $: tips = ['live', 'why', 'wsl', 'ddev', 'slow', 'canvas', 'recipes', 'eca', 'ai', 'check', 'mcp', 'login', 'update'].map((key) => ({
         key,
         title: $i18n.t(`tips.${key}.title`),
         text: $i18n.t(`tips.${key}.text`),

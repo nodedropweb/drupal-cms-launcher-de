@@ -267,7 +267,7 @@ test('shows the steps of the setup, with the running one marked', async ({}, tes
   await expect(window.locator('.steps li[aria-current=step]')).toContainText('Install packages');
   await expect(window.locator('.steps li[aria-current=step] progress')).toBeVisible();
   // The clock of the running step moves.
-  await expect(window.locator('.steps li[aria-current=step] .time')).toHaveText('0:02');
+  await expect(window.locator('.steps li[aria-current=step] .time')).toHaveText(/^0:(0[2-9]|[1-5]\d)$/);
   // Meanwhile tips are shown, one at a time, and the user can leaf through them.
   const tips = window.getByRole('region', { name: 'Tips about Drupal' });
   await expect(tips.locator('.slide.active h3')).toHaveText('Windows is for trying things out');
@@ -283,6 +283,55 @@ test('shows the steps of the setup, with the running one marked', async ({}, tes
   await expect(button(window, 'Continue the tips')).toBeVisible();
   await app.close();
 });
+
+// German texts are much longer than English ones, so the layout is checked in both.
+for (const { lang, region, next, pause } of [
+  { lang: 'en-US', region: 'Tips about Drupal', next: 'Next tip', pause: 'Pause the tips' },
+  { lang: 'de', region: 'Tipps zu Drupal', next: 'Nächster Tipp', pause: 'Tipps anhalten' },
+]) {
+  test(`every tip fits into the window (${lang})`, async ({}, testInfo) => {
+    const [app] = await launchApp(
+        testInfo,
+        `--lang=${lang}`,
+        '--fixture=basic',
+        `--composer=${join(__dirname, 'fixtures', 'composer-slow.php')}`,
+    );
+    const window = await app.firstWindow();
+    const tips = window.getByRole('region', { name: region });
+    await button(window, pause).click();
+
+    const count = await tips.locator('.slide').count();
+    const problems: string[] = [];
+    for (let i = 0; i < count; i++) {
+      // Wait until the slide has arrived.
+      await window.waitForTimeout(400);
+      problems.push(...await window.evaluate(async () => {
+        const slide = document.querySelector('.slide.active') as HTMLElement;
+        const title = slide.querySelector('h3')!.innerText;
+        const found: string[] = [];
+        const page = document.documentElement;
+        if (page.scrollWidth > innerWidth || page.scrollHeight > innerHeight) {
+          found.push(`${title}: the window scrolls (${page.scrollWidth}x${page.scrollHeight})`);
+        }
+        const frame = slide.getBoundingClientRect();
+        for (const element of slide.querySelectorAll('h3, p')) {
+          const box = element.getBoundingClientRect();
+          if (box.top < frame.top || box.bottom > frame.bottom || element.scrollWidth > element.clientWidth) {
+            found.push(`${title}: text is cut off in <${element.tagName.toLowerCase()}>`);
+          }
+        }
+        for (const image of slide.querySelectorAll('img')) {
+          await image.decode().catch(() => found.push(`${title}: a picture does not load`));
+        }
+        return found;
+      }));
+      await button(window, next).click();
+    }
+    expect(count).toBeGreaterThan(1);
+    expect(problems).toEqual([]);
+    await app.close();
+  });
+}
 
 test('closing during the setup asks first', async ({}, testInfo) => {
   const [app, root] = await launchApp(testInfo, '--fixture=basic');

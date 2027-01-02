@@ -20,7 +20,7 @@ Die eingerichtete Drupal-Website läuft auf deinem Rechner. Sie kann selbst Verb
 ## Was auf deinem Rechner gespeichert wird
 
 - Deine Website und die heruntergeladenen Vorlagen im Ordner `Drupal-CMS` in deinem Benutzerordner.
-- Einstellungen und ein Protokoll im Anwendungsdatenordner von Windows. Das Protokoll kann Dateipfade mit deinem Windows-Benutzernamen enthalten. Es wird nicht verschickt.
+- Einstellungen und ein Protokoll im Anwendungsdatenordner von Windows. Das Protokoll kann Dateipfade mit deinem Windows-Benutzernamen enthalten. Es wird nicht verschickt. Bei der Fassung aus dem Microsoft Store liegt das Protokoll im Ordner „Drupal-CMS“ in deinem Benutzerordner.
 
 ## Deine Möglichkeiten
 
@@ -50,7 +50,7 @@ The Drupal website runs on your computer. It can make connections of its own, fo
 ## What is stored on your computer
 
 - Your website and the downloaded templates in the `Drupal-CMS` folder in your user folder.
-- Settings and a log in the Windows application data folder. The log may contain file paths with your Windows user name. It is not sent anywhere.
+- Settings and a log in the Windows application data folder. The log may contain file paths with your Windows user name. It is not sent anywhere. In the version from the Microsoft Store, the log is in the folder "Drupal-CMS" in your user folder.
 
 ## Your choices
 

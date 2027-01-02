@@ -51,7 +51,23 @@ mac:
 
 productName: 'Drupal CMS ausprobieren'
 
+# The package for the Microsoft Store. The identity values are those of the "Product
+# identity" page in the Partner Center; they are part of every package, so they are not
+# secret. The Store signs the package, we don't.
+appx:
+  identityName: 'NodeDrop.DrupalCMSausprobieren'
+  publisher: 'CN=F177FCD2-0C88-459A-A468-8E1C93B5C97C'
+  publisherDisplayName: 'NodeDrop'
+  applicationId: 'DrupalCMSausprobieren'
+  # Has to be a name reserved in the Partner Center.
+  displayName: 'Drupal CMS ausprobieren'
+  languages: ['de-DE', 'en-US']
+  backgroundColor: '#061538'
+
 win:
+  target:
+    - nsis
+    - appx
   # The artifact name cannot contain spaces, or it will be renamed before being attached
   # to a GitHub release.
   artifactName: 'Drupal_CMS-Windows.${ext}'

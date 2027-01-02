@@ -374,7 +374,11 @@ app.whenReady().then(async (): Promise<void> => {
         log: {
             type: 'string',
             description: i18next.t('options.log'),
-            default: logger.transports.file.getFile().path,
+            // Explorer can't see what a Store package writes to AppData, so "show log"
+            // needs a file outside of it.
+            default: process.windowsStore
+                ? join(app.getPath('home'), 'Drupal-CMS', 'launcher.log')
+                : logger.transports.file.getFile().path,
         },
         composer: {
             type: 'string',
